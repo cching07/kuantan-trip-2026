@@ -705,6 +705,20 @@ Kuantan / Cherating Corridor: ECRL Cherating Station was temporarily shut due to
 
 Kemaman Inland Roads: Closures/restrictions have been reported on inland stretches such as T133, T08 (old Teladas bridge), and FT249—avoid secondary detours.
 
+fix it
+
+Fixed the broken layout in index.html (the screenshot showed Tailwind CSS not applying cleanly to the cards/buttons/tracker and an unstyled/overflowing top section).
+
+HTML icon
+index
+ HTML 
+What Was Fixed
+Explicit Dark Styling & Overflow Guard: Added overflow-x: hidden and explicit #071318 / #0d222b surface rules so the header, pills, alert banner, and cards stay properly styled even if CDN CSS lags.
+
+Waypoint Alignment: Switched the Rawang → Lembing → Kuantan → Kemaman → KLIA T2 labels to a 5-column grid so they align cleanly above the dashed road and 🚗 marker.
+
+Intact Interactive Controls: Kept the Flood & Road Status sheet, 0 / 19 check-in car tracker, Day 1–4 itinerary cards, Food tab, Budget/Expense tracker, and Checklist intact.
+
 
 
 
@@ -713,9 +727,9 @@ Kemaman Inland Roads: Closures/restrictions have been reported on inland stretch
 
 Gemini is AI and can make mistakes.
 
-Searching the web
+Processed and analyzed in code
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="zh-CN" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -746,15 +760,16 @@ Searching the web
       --sat: env(safe-area-inset-top, 0px);
       --sab: env(safe-area-inset-bottom, 0px);
     }
-    body {
-      background-color: #071318;
-      color: #f1f5f9;
+    html, body {
+      background-color: #071318 !important;
+      color: #f1f5f9 !important;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
       -webkit-tap-highlight-color: transparent;
-      padding-bottom: calc(84px + var(--sab));
+      padding-bottom: calc(88px + var(--sab));
+      overflow-x: hidden;
     }
     .glass {
-      background: rgba(13, 34, 43, 0.84);
+      background: rgba(13, 34, 43, 0.92);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
     }
@@ -763,7 +778,7 @@ Searching the web
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(92px + var(--sab));
+      bottom: calc(96px + var(--sab));
       transform: translateX(-50%) translateY(20px);
       opacity: 0;
       transition: all 0.25s ease;
@@ -780,26 +795,26 @@ Searching the web
     }
   </style>
 </head>
-<body class="min-h-screen selection:bg-seaTeal selection:text-slate-950">
+<body class="min-h-screen bg-[#071318] text-slate-100 selection:bg-seaTeal selection:text-slate-950">
 
   <!-- iOS Sticky Header -->
-  <header class="sticky top-0 z-40 glass border-b border-teal-500/15 no-print" style="padding-top: var(--sat);">
+  <header class="sticky top-0 z-40 glass border-b border-teal-500/20 no-print" style="padding-top: var(--sat);">
     <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <span class="inline-block w-2.5 h-2.5 rounded-full bg-seaTeal shadow-[0_0_8px_#14b8a6] shrink-0"></span>
-        <span class="font-bold text-sm tracking-wide text-white truncate" data-i18n="navTitle">KUANTAN · FT3 · 2026</span>
+        <span class="font-bold text-sm tracking-wide text-white truncate" data-i18n="navTitle">关丹 · 3号公路 · 2026</span>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="langToggle" onclick="toggleLang()" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-cardSoft border border-teal-400/25 text-slate-100 active:scale-95 transition">
+        <button id="langToggle" onclick="toggleLang()" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#122e3a] border border-teal-400/30 text-slate-100 active:scale-95 transition">
           中文 / EN
         </button>
-        <button onclick="openSheet('flood')" class="px-2.5 py-1.5 rounded-full text-xs font-semibold bg-cyan-500/15 border border-cyan-400/30 text-cyan-200 active:scale-95 transition">
+        <button onclick="openSheet('flood')" class="px-2.5 py-1.5 rounded-full text-xs font-semibold bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 active:scale-95 transition">
           🌊 Flood
         </button>
-        <button onclick="openSheet('sos')" class="px-2.5 py-1.5 rounded-full text-xs font-semibold bg-rose-500/15 border border-rose-400/30 text-rose-200 active:scale-95 transition">
+        <button onclick="openSheet('sos')" class="px-2.5 py-1.5 rounded-full text-xs font-semibold bg-rose-500/20 border border-rose-400/40 text-rose-200 active:scale-95 transition">
           SOS
         </button>
-        <button onclick="window.print()" class="px-2.5 py-1.5 rounded-full text-xs font-semibold bg-cardSoft border border-amber-400/25 text-amber-200 active:scale-95 transition">
+        <button onclick="window.print()" class="px-2.5 py-1.5 rounded-full text-xs font-semibold bg-[#122e3a] border border-amber-400/30 text-amber-200 active:scale-95 transition">
           PDF
         </button>
       </div>
@@ -808,66 +823,66 @@ Searching the web
 
   <main class="max-w-2xl mx-auto px-4 pt-4 space-y-4">
 
-    <!-- Redesigned Hero Banner (No turtle release, interactive flood status, progress-synced car) -->
-    <section class="relative overflow-hidden rounded-3xl p-5 bg-gradient-to-br from-[#082630] via-[#0d4d5e] to-[#0f766e]/90 border border-teal-300/20 shadow-2xl">
-      <div class="flex items-center justify-between mb-2">
-        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-black/30 text-amberGold border border-amberGold/35" data-i18n="heroBadge">
-          4D3N Self-Drive · Route 3
+    <!-- Redesigned Hero Banner -->
+    <section class="relative overflow-hidden rounded-3xl p-5 bg-gradient-to-br from-[#082630] via-[#0d4d5e] to-[#0f766e] border border-teal-300/25 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-black/35 text-amber-300 border border-amber-400/40" data-i18n="heroBadge">
+          4天3夜自驾 · 3号公路
         </span>
-        <span id="progressCounter" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-black/35 text-white border border-white/20">
+        <span id="progressCounter" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-black/40 text-white border border-white/25">
           0 / 19
         </span>
       </div>
 
       <h1 class="text-2xl font-extrabold tracking-tight text-white" data-i18n="heroTitle">
-        Kuantan Year-End Road Trip
+        关丹跨年自驾之旅
       </h1>
       <p class="text-xs text-teal-100/95 mt-1 leading-relaxed" data-i18n="heroSub">
-        31 Dec 2026 – 3 Jan 2027 · Full Meals, XHS Picks &amp; Operation Hours
+        2026.12.31 – 2027.01.03 · 完整三餐、小红书精选与营业时间
       </p>
 
       <div class="mt-3 flex flex-wrap gap-1.5 text-[11px]">
-        <button onclick="openSheet('flood')" class="px-2.5 py-1 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/35 border border-cyan-300/40 text-cyan-100 font-semibold transition active:scale-95">
+        <button onclick="openSheet('flood')" class="px-2.5 py-1 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/35 border border-cyan-300/45 text-cyan-100 font-semibold transition active:scale-95">
           🌊 Flood &amp; Road Status ▸
         </button>
-        <span class="px-2.5 py-1 rounded-lg bg-black/25 text-white/95">🌧️ Monsoon Safe Mode</span>
-        <span class="px-2.5 py-1 rounded-lg bg-black/25 text-white/95">✈️ 3 Jan AK6038 · 18:50</span>
+        <span class="px-2.5 py-1 rounded-lg bg-black/30 text-white/95 border border-white/10">🌧️ Monsoon Safe Mode</span>
+        <span class="px-2.5 py-1 rounded-lg bg-black/30 text-white/95 border border-white/10">✈️ 3 Jan AK6038 · 18:50</span>
       </div>
 
-      <!-- Progress-synced Road Tracker (no loop/restart teleport) -->
+      <!-- Progress-synced Road Tracker (no loop/restart jump) -->
       <div class="mt-4">
-        <div class="flex justify-between text-[10px] text-teal-100/80 font-medium mb-1.5">
-          <span>Rawang</span>
-          <span>Lembing</span>
-          <span>Kuantan</span>
-          <span>Kemaman</span>
-          <span>KLIA T2</span>
+        <div class="grid grid-cols-5 text-[10px] text-teal-100/85 font-medium mb-1.5">
+          <span class="text-left">Rawang</span>
+          <span class="text-center">Lembing</span>
+          <span class="text-center">Kuantan</span>
+          <span class="text-center">Kemaman</span>
+          <span class="text-right">KLIA T2</span>
         </div>
         <div class="relative h-6">
-          <div class="absolute bottom-1.5 left-0 right-0 border-b-2 border-dashed border-amber-200/45"></div>
+          <div class="absolute bottom-1.5 left-0 right-0 border-b-2 border-dashed border-amber-200/50"></div>
           <div id="carMarker" class="absolute bottom-0.5 text-lg transition-all duration-500 ease-out select-none" style="left: 0%;" aria-hidden="true">🚗</div>
         </div>
       </div>
 
-      <div class="w-full h-1.5 bg-black/30 rounded-full overflow-hidden mt-1">
-        <div id="progressBar" class="h-full bg-gradient-to-r from-amberGold to-teal-300 transition-all duration-300" style="width: 0%"></div>
+      <div class="w-full h-1.5 bg-black/35 rounded-full overflow-hidden mt-1">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-amber-400 to-teal-300 transition-all duration-300" style="width: 0%"></div>
       </div>
     </section>
 
-    <!-- Monsoon Alert Banner (Tap for Flood & Road Details) -->
-    <button onclick="openSheet('flood')" class="w-full text-left rounded-2xl p-3.5 bg-amber-500/10 hover:bg-amber-500/15 border border-amber-400/30 flex items-start justify-between gap-3 transition active:scale-[0.99]">
+    <!-- Monsoon Alert Banner -->
+    <button onclick="openSheet('flood')" class="w-full text-left rounded-2xl p-3.5 bg-amber-500/15 hover:bg-amber-500/20 border border-amber-400/35 flex items-start justify-between gap-3 transition active:scale-[0.99]">
       <div class="text-xs text-amber-100 leading-relaxed">
-        <strong class="text-amberGold" data-i18n="alertTitle">Weather &amp; Flight Guard:</strong>
-        <span data-i18n="alertBody">No swimming at Teluk Cempedak. Tap to view flood &amp; road status before LPT E8. Depart Kuantan by 12:00 on 3 Jan.</span>
+        <strong class="text-amber-300" data-i18n="alertTitle">天气与航班提醒：</strong>
+        <span data-i18n="alertBody">直落尖不辣禁下海。点击查看最新水灾与封路状态；1月3日 12:00 前离开关丹。</span>
       </div>
-      <span class="shrink-0 px-2.5 py-1 rounded-lg bg-amberGold/20 text-amberGold text-[11px] font-bold border border-amberGold/30" data-i18n="rainBtn">
-        Status
+      <span class="shrink-0 px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-300 text-[11px] font-bold border border-amber-400/35" data-i18n="rainBtn">
+        状态
       </span>
     </button>
 
     <!-- TAB 1: TRIP -->
     <div id="tab-trip" class="space-y-4">
-      <section id="nextStopCard" class="rounded-2xl p-4 bg-gradient-to-r from-[#0d222b] to-[#123c4a] border border-seaTeal/50 shadow-[0_0_20px_rgba(20,184,166,0.16)]"></section>
+      <section id="nextStopCard" class="rounded-2xl p-4 bg-[#0d222b] border border-teal-400/50 shadow-lg"></section>
       <nav class="flex gap-2 overflow-x-auto no-scrollbar pb-1 no-print" id="dayFilters"></nav>
       <section id="itineraryContainer" class="space-y-5"></section>
     </div>
@@ -875,52 +890,52 @@ Searching the web
     <!-- TAB 2: FOOD & XHS -->
     <div id="tab-food" class="space-y-3 hidden">
       <div class="flex items-center justify-between">
-        <h2 class="text-base font-bold text-white" data-i18n="foodTitle">Meals, Cafés &amp; XHS Picks</h2>
-        <span class="text-[11px] text-teal-300" data-i18n="foodSub">Verified Hours</span>
+        <h2 class="text-base font-bold text-white" data-i18n="foodTitle">三餐、咖啡馆与小红书精选</h2>
+        <span class="text-[11px] text-teal-300" data-i18n="foodSub">已核对营业时间</span>
       </div>
       <div id="foodContainer" class="space-y-2.5"></div>
     </div>
 
     <!-- TAB 3: BUDGET -->
     <div id="tab-budget" class="space-y-4 hidden">
-      <section class="rounded-3xl p-5 bg-cardDark border border-teal-500/15 space-y-4 print-card">
+      <section class="rounded-3xl p-5 bg-[#0d222b] border border-teal-500/20 space-y-4 print-card">
         <div class="flex items-center justify-between">
-          <h2 class="text-base font-bold text-white" data-i18n="budgetTitle">Estimated Cash &amp; Budget (MYR)</h2>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amberGold/15 text-amberGold border border-amberGold/30" data-i18n="budgetPerPaxBadge">Per Pax (2 Pax)</span>
+          <h2 class="text-base font-bold text-white" data-i18n="budgetTitle">行程预算估算 (MYR)</h2>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400/15 text-amber-300 border border-amber-400/35" data-i18n="budgetPerPaxBadge">人均 (按2人算)</span>
         </div>
         <div class="grid grid-cols-2 gap-3 text-sm">
-          <div class="p-3 rounded-xl bg-black/25 border border-white/5">
-            <div class="text-slate-400 text-xs" data-i18n="catFuel">Fuel &amp; Tolls (LPT E8)</div>
-            <div class="text-amberGold font-bold mt-0.5">RM 95 – 118</div>
+          <div class="p-3 rounded-xl bg-black/30 border border-white/10">
+            <div class="text-slate-400 text-xs" data-i18n="catFuel">汽油与过路费 (LPT E8)</div>
+            <div class="text-amber-300 font-bold mt-0.5">RM 95 – 118</div>
           </div>
-          <div class="p-3 rounded-xl bg-black/25 border border-white/5">
-            <div class="text-slate-400 text-xs" data-i18n="catStay">3 Nights Stay</div>
-            <div class="text-amberGold font-bold mt-0.5">RM 290 – 465</div>
+          <div class="p-3 rounded-xl bg-black/30 border border-white/10">
+            <div class="text-slate-400 text-xs" data-i18n="catStay">3晚住宿费用</div>
+            <div class="text-amber-300 font-bold mt-0.5">RM 290 – 465</div>
           </div>
-          <div class="p-3 rounded-xl bg-black/25 border border-white/5">
-            <div class="text-slate-400 text-xs" data-i18n="catActivity">Rainbow Waterfall 4WD</div>
-            <div class="text-amberGold font-bold mt-0.5">RM 60 – 80</div>
+          <div class="p-3 rounded-xl bg-black/30 border border-white/10">
+            <div class="text-slate-400 text-xs" data-i18n="catActivity">彩虹瀑布四驱车团</div>
+            <div class="text-amber-300 font-bold mt-0.5">RM 60 – 80</div>
           </div>
-          <div class="p-3 rounded-xl bg-black/25 border border-white/5">
-            <div class="text-slate-400 text-xs" data-i18n="catFood">Meals &amp; Seafood</div>
-            <div class="text-amberGold font-bold mt-0.5">RM 225 – 325</div>
+          <div class="p-3 rounded-xl bg-black/30 border border-white/10">
+            <div class="text-slate-400 text-xs" data-i18n="catFood">餐饮与海鲜大餐</div>
+            <div class="text-amber-300 font-bold mt-0.5">RM 225 – 325</div>
           </div>
         </div>
         <div class="flex items-center justify-between pt-3 border-t border-white/10">
-          <span class="text-xs text-slate-300" data-i18n="budgetTotalLabel">Est. Total per Pax (excl. flights)</span>
-          <span class="text-lg font-extrabold text-amberGold">RM 710 – 1,115</span>
+          <span class="text-xs text-slate-300" data-i18n="budgetTotalLabel">人均总计 (不含机票)</span>
+          <span class="text-lg font-extrabold text-amber-300">RM 710 – 1,115</span>
         </div>
       </section>
 
-      <section class="rounded-3xl p-5 bg-cardDark border border-teal-500/15 space-y-3">
+      <section class="rounded-3xl p-5 bg-[#0d222b] border border-teal-500/20 space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-bold text-white" data-i18n="expenseTitle">Quick Expense Tracker (MYR)</h3>
-          <span id="expenseTotal" class="text-sm font-extrabold text-seaTeal">RM 0.00</span>
+          <h3 class="text-sm font-bold text-white" data-i18n="expenseTitle">随手记账 (MYR)</h3>
+          <span id="expenseTotal" class="text-sm font-extrabold text-teal-300">RM 0.00</span>
         </div>
         <div class="flex gap-2">
-          <input id="expLabel" type="text" placeholder="Item / 餐点" class="flex-1 px-3 py-2 rounded-xl bg-black/30 border border-white/10 text-xs text-white focus:outline-none focus:border-seaTeal" />
-          <input id="expAmount" type="number" inputmode="decimal" placeholder="RM" class="w-24 px-3 py-2 rounded-xl bg-black/30 border border-white/10 text-xs text-white focus:outline-none focus:border-seaTeal" />
-          <button onclick="addExpense()" class="px-4 py-2 rounded-xl bg-seaTeal text-slate-950 font-bold text-xs active:scale-95">+</button>
+          <input id="expLabel" type="text" placeholder="Item / 餐点" class="flex-1 px-3 py-2 rounded-xl bg-black/35 border border-white/15 text-xs text-white focus:outline-none focus:border-teal-400" />
+          <input id="expAmount" type="number" inputmode="decimal" placeholder="RM" class="w-24 px-3 py-2 rounded-xl bg-black/35 border border-white/15 text-xs text-white focus:outline-none focus:border-teal-400" />
+          <button onclick="addExpense()" class="px-4 py-2 rounded-xl bg-teal-400 text-slate-950 font-bold text-xs active:scale-95">+</button>
         </div>
         <div id="expenseList" class="space-y-1.5"></div>
       </section>
@@ -928,10 +943,10 @@ Searching the web
 
     <!-- TAB 4: CHECKLIST -->
     <div id="tab-checklist" class="space-y-3 hidden">
-      <section class="rounded-3xl p-5 bg-cardDark border border-teal-500/15 space-y-3 print-card">
+      <section class="rounded-3xl p-5 bg-[#0d222b] border border-teal-500/20 space-y-3 print-card">
         <div class="flex items-center justify-between">
-          <h2 class="text-base font-bold text-white" data-i18n="checklistTitle">Pre-Trip Checklist</h2>
-          <button onclick="resetAll()" class="text-[11px] text-slate-400 hover:text-amberGold underline no-print" data-i18n="resetBtn">Reset Progress</button>
+          <h2 class="text-base font-bold text-white" data-i18n="checklistTitle">行前准备清单</h2>
+          <button onclick="resetAll()" class="text-[11px] text-slate-400 hover:text-amber-300 underline no-print" data-i18n="resetBtn">重置进度</button>
         </div>
         <div id="checklistContainer" class="space-y-2"></div>
       </section>
@@ -942,32 +957,32 @@ Searching the web
   <!-- iOS Bottom Tab Bar -->
   <nav class="fixed bottom-0 inset-x-0 z-40 glass border-t border-white/10 no-print" style="padding-bottom: var(--sab);">
     <div class="max-w-2xl mx-auto grid grid-cols-4 text-[11px] font-semibold">
-      <button onclick="switchTab('trip')" data-tab="trip" class="tab-btn py-2.5 flex flex-col items-center gap-0.5 text-seaTeal">
-        <span>🗺️</span><span data-i18n="tabTrip">Trip</span>
+      <button onclick="switchTab('trip')" data-tab="trip" class="tab-btn py-2.5 flex flex-col items-center gap-0.5 text-teal-300">
+        <span>🗺️</span><span data-i18n="tabTrip">行程</span>
       </button>
       <button onclick="switchTab('food')" data-tab="food" class="tab-btn py-2.5 flex flex-col items-center gap-0.5 text-slate-400">
-        <span>🍜</span><span data-i18n="tabFood">Food</span>
+        <span>🍜</span><span data-i18n="tabFood">美食</span>
       </button>
       <button onclick="switchTab('budget')" data-tab="budget" class="tab-btn py-2.5 flex flex-col items-center gap-0.5 text-slate-400">
-        <span>💰</span><span data-i18n="tabBudget">Budget</span>
+        <span>💰</span><span data-i18n="tabBudget">预算</span>
       </button>
       <button onclick="switchTab('checklist')" data-tab="checklist" class="tab-btn py-2.5 flex flex-col items-center gap-0.5 text-slate-400">
-        <span>✅</span><span data-i18n="tabCheck">List</span>
+        <span>✅</span><span data-i18n="tabCheck">清单</span>
       </button>
     </div>
   </nav>
 
   <!-- iOS Bottom Sheet Modal -->
-  <div id="sheetBackdrop" onclick="closeSheet()" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm hidden flex items-end justify-center">
-    <div onclick="event.stopPropagation()" class="w-full max-w-2xl rounded-t-3xl bg-cardDark border-t border-white/15 p-5 space-y-3" style="padding-bottom: calc(24px + var(--sab));">
+  <div id="sheetBackdrop" onclick="closeSheet()" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-end justify-center">
+    <div onclick="event.stopPropagation()" class="w-full max-w-2xl rounded-t-3xl bg-[#0d222b] border-t border-white/15 p-5 space-y-3" style="padding-bottom: calc(24px + var(--sab));">
       <div class="w-10 h-1 rounded-full bg-white/25 mx-auto"></div>
       <div id="sheetContent" class="space-y-2.5 text-xs text-slate-200"></div>
-      <button onclick="closeSheet()" class="w-full py-2.5 rounded-xl bg-white/10 text-white font-bold text-xs">Close / 关闭</button>
+      <button onclick="closeSheet()" class="w-full py-2.5 rounded-xl bg-white/15 text-white font-bold text-xs">Close / 关闭</button>
     </div>
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="toast px-4 py-2 rounded-full bg-seaTeal text-slate-950 font-bold text-xs shadow-xl"></div>
+  <div id="toast" class="toast px-4 py-2 rounded-full bg-teal-400 text-slate-950 font-bold text-xs shadow-xl"></div>
 
   <script>
     const STORAGE_KEY = 'kuantan_roadtrip_2026_v4_ios';
@@ -1042,10 +1057,10 @@ Searching the web
     };
 
     const DAYS = [
-      { id: 1, labelEn: 'Day 1', labelZh: '第1天', date: '31 Dec 2026 (Thu)', titleEn: 'Rawang → Sungai Lembing', titleZh: '万挠出发 → 双溪林明', gradient: 'from-emerald-900/90 via-teal-900/85 to-cyan-800/75', icon: '🏡' },
-      { id: 2, labelEn: 'Day 2', labelZh: '第2天', date: '1 Jan 2027 (Fri)', titleEn: 'Rainbow Waterfall → Kuantan 188', titleZh: '彩虹瀑布 → 关丹 188 与海鲜', gradient: 'from-sky-900/90 via-cyan-900/85 to-teal-800/75', icon: '🌈' },
-      { id: 3, labelEn: 'Day 3', labelZh: '第3天', date: '2 Jan 2027 (Sat)', titleEn: 'Route 3 Coastal Drive → Kemaman', titleZh: '3号公路海岸自驾 → 甘马挽', gradient: 'from-amber-900/90 via-orange-900/85 to-rose-800/75', icon: '🦀' },
-      { id: 4, labelEn: 'Day 4', labelZh: '第4天', date: '3 Jan 2027 (Sun)', titleEn: 'Kuantan → KLIA T2 (AK6038)', titleZh: '关丹返程 → KLIA T2 搭机', gradient: 'from-slate-900/95 via-teal-950/85 to-cyan-900/75', icon: '✈️' }
+      { id: 1, labelEn: 'Day 1', labelZh: '第1天', date: '31 Dec 2026 (Thu)', titleEn: 'Rawang → Sungai Lembing', titleZh: '万挠出发 → 双溪林明', gradient: 'from-emerald-900 via-teal-900 to-cyan-900', icon: '🏡' },
+      { id: 2, labelEn: 'Day 2', labelZh: '第2天', date: '1 Jan 2027 (Fri)', titleEn: 'Rainbow Waterfall → Kuantan 188', titleZh: '彩虹瀑布 → 关丹 188 与海鲜', gradient: 'from-sky-900 via-cyan-900 to-teal-900', icon: '🌈' },
+      { id: 3, labelEn: 'Day 3', labelZh: '第3天', date: '2 Jan 2027 (Sat)', titleEn: 'Route 3 Coastal Drive → Kemaman', titleZh: '3号公路海岸自驾 → 甘马挽', gradient: 'from-amber-900 via-orange-950 to-rose-950', icon: '🦀' },
+      { id: 4, labelEn: 'Day 4', labelZh: '第4天', date: '3 Jan 2027 (Sun)', titleEn: 'Kuantan → KLIA T2 (AK6038)', titleZh: '关丹返程 → KLIA T2 搭机', gradient: 'from-slate-900 via-teal-950 to-cyan-950', icon: '✈️' }
     ];
 
     const STOPS = [
@@ -1231,7 +1246,7 @@ Searching the web
       });
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const active = btn.getAttribute('data-tab') === state.activeTab;
-        btn.classList.toggle('text-seaTeal', active);
+        btn.classList.toggle('text-teal-300', active);
         btn.classList.toggle('text-slate-400', !active);
       });
 
@@ -1250,28 +1265,28 @@ Searching the web
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">
               <div class="flex items-center gap-2 mb-1 flex-wrap">
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-seaTeal text-slate-950">${t.nextStopLabel}</span>
-                <span class="text-xs font-mono text-amberGold">${nextStop.time}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-400 text-slate-950">${t.nextStopLabel}</span>
+                <span class="text-xs font-mono text-amber-300">${nextStop.time}</span>
                 <span class="text-[11px] text-slate-300">· Day ${nextStop.day}</span>
               </div>
               <h3 class="text-base font-bold text-white truncate">${nextStop.emoji} ${state.lang === 'zh' ? nextStop.titleZh : nextStop.titleEn}</h3>
               <p class="text-[11px] text-teal-200 mt-0.5">🕒 ${nextStop.hours}</p>
             </div>
             <div class="flex flex-col gap-1.5 shrink-0">
-              <a href="${mapsUrl(nextStop.query)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-semibold text-white text-center border border-white/15">📍 ${t.goMaps}</a>
-              <button onclick="toggleStop('${nextStop.id}')" class="px-3 py-1.5 rounded-xl bg-seaTeal text-xs font-bold text-slate-950">✓ ${t.checkIn}</button>
+              <a href="${mapsUrl(nextStop.query)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-semibold text-white text-center border border-white/20">📍 ${t.goMaps}</a>
+              <button onclick="toggleStop('${nextStop.id}')" class="px-3 py-1.5 rounded-xl bg-teal-400 text-xs font-bold text-slate-950">✓ ${t.checkIn}</button>
             </div>
           </div>
         `;
       } else {
-        nextCard.innerHTML = `<div class="text-center py-2"><div class="text-base font-extrabold text-amberGold">${t.allDoneTitle}</div><p class="text-xs text-slate-300 mt-1">${t.allDoneSub}</p></div>`;
+        nextCard.innerHTML = `<div class="text-center py-2"><div class="text-base font-extrabold text-amber-300">${t.allDoneTitle}</div><p class="text-xs text-slate-300 mt-1">${t.allDoneSub}</p></div>`;
       }
 
       const filtersEl = document.getElementById('dayFilters');
       const pills = [{ id: 'all', label: t.allDays }, ...DAYS.map(d => ({ id: d.id, label: state.lang === 'zh' ? d.labelZh : d.labelEn }))];
       filtersEl.innerHTML = pills.map(p => {
         const active = String(state.activeDay) === String(p.id);
-        return `<button onclick="setDayFilter('${p.id}')" class="px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border ${active ? 'bg-seaTeal text-slate-950 border-seaTeal' : 'bg-cardDark text-slate-300 border-white/10'}">${p.label}</button>`;
+        return `<button onclick="setDayFilter('${p.id}')" class="px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border ${active ? 'bg-teal-400 text-slate-950 border-teal-400' : 'bg-[#0d222b] text-slate-300 border-white/15'}">${p.label}</button>`;
       }).join('');
 
       const container = document.getElementById('itineraryContainer');
@@ -1282,10 +1297,10 @@ Searching the web
           const isDone = !!state.checkedStops[s.id];
           const isExp = !!state.expandedStops[s.id];
           return `
-            <div class="print-card rounded-2xl bg-cardDark border ${isDone ? 'border-emerald-400/40 opacity-75' : 'border-white/10'} overflow-hidden">
+            <div class="print-card rounded-2xl bg-[#0d222b] border ${isDone ? 'border-emerald-400/45 opacity-80' : 'border-white/10'} overflow-hidden">
               <div onclick="toggleExpand('${s.id}')" class="p-3.5 flex items-center gap-3 cursor-pointer active:bg-white/5">
-                <button onclick="toggleStop('${s.id}', event)" class="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${isDone ? 'bg-emerald-400 border-emerald-400 text-slate-950' : 'border-white/30'}">${isDone ? '✓' : ''}</button>
-                <div class="w-9 h-9 rounded-xl bg-black/30 flex items-center justify-center text-lg shrink-0">${s.emoji}</div>
+                <button onclick="toggleStop('${s.id}', event)" class="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${isDone ? 'bg-emerald-400 border-emerald-400 text-slate-950' : 'border-white/35'}">${isDone ? '✓' : ''}</button>
+                <div class="w-9 h-9 rounded-xl bg-black/35 flex items-center justify-center text-lg shrink-0">${s.emoji}</div>
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-1.5 text-[11px] flex-wrap">
                     <span class="font-mono font-bold text-teal-300">${s.time}</span>
@@ -1294,17 +1309,17 @@ Searching the web
                   <div class="text-sm font-bold text-white truncate ${isDone ? 'line-through text-slate-400' : ''}">${state.lang === 'zh' ? s.titleZh : s.titleEn}</div>
                 </div>
                 <div class="flex flex-col items-end gap-1 shrink-0">
-                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amberGold/15 text-amberGold border border-amberGold/30">${s.cash}</span>
-                  <span class="text-[10px] text-slate-500">${isExp ? '▲' : '▼'}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-400/15 text-amber-300 border border-amber-400/35">${s.cash}</span>
+                  <span class="text-[10px] text-slate-400">${isExp ? '▲' : '▼'}</span>
                 </div>
               </div>
               ${isExp ? `
-                <div class="px-4 pb-3.5 pt-2 border-t border-white/5 bg-black/20 text-xs text-slate-300 space-y-2">
+                <div class="px-4 pb-3.5 pt-2 border-t border-white/10 bg-black/25 text-xs text-slate-300 space-y-2">
                   <p class="leading-relaxed">${state.lang === 'zh' ? s.notesZh : s.notesEn}</p>
                   <div class="flex flex-wrap gap-2 no-print">
-                    <a href="${mapsUrl(s.query)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-seaTeal/20 text-teal-200 border border-seaTeal/40 font-semibold">📍 ${t.goMaps}</a>
+                    <a href="${mapsUrl(s.query)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-teal-400/20 text-teal-200 border border-teal-400/40 font-semibold">📍 ${t.goMaps}</a>
                     <a href="${wazeUrl(s.query)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-sky-500/20 text-sky-200 border border-sky-400/40 font-semibold">🚗 ${t.waze}</a>
-                    ${s.extraUrl ? `<a href="${s.extraUrl}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-amberGold/15 text-amberGold border border-amberGold/40 font-semibold">🛁 ${t.airbnbLink}</a>` : ''}
+                    ${s.extraUrl ? `<a href="${s.extraUrl}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-amber-400/15 text-amber-300 border border-amber-400/40 font-semibold">🛁 ${t.airbnbLink}</a>` : ''}
                   </div>
                 </div>
               ` : ''}
@@ -1315,7 +1330,7 @@ Searching the web
           <div class="space-y-2.5">
             <div class="rounded-2xl p-4 bg-gradient-to-r ${day.gradient} border border-white/15 flex items-center justify-between">
               <div>
-                <div class="text-[11px] font-bold uppercase text-white/80">${state.lang === 'zh' ? day.labelZh : day.labelEn} · ${day.date}</div>
+                <div class="text-[11px] font-bold uppercase text-white/85">${state.lang === 'zh' ? day.labelZh : day.labelEn} · ${day.date}</div>
                 <h2 class="text-base font-extrabold text-white">${state.lang === 'zh' ? day.titleZh : day.titleEn}</h2>
               </div>
               <div class="text-2xl">${day.icon}</div>
@@ -1327,24 +1342,24 @@ Searching the web
 
       const foodStops = STOPS.filter(s => ['Lunch', 'Dinner', 'Breakfast', 'Dessert', 'XHS Café', 'XHS Snack'].includes(s.tag));
       document.getElementById('foodContainer').innerHTML = foodStops.map(s => `
-        <div class="rounded-2xl p-3.5 bg-cardDark border border-white/10 flex items-center justify-between gap-3">
+        <div class="rounded-2xl p-3.5 bg-[#0d222b] border border-white/10 flex items-center justify-between gap-3">
           <div class="min-w-0">
-            <div class="text-[11px] text-amberGold font-semibold">Day ${s.day} · ${s.time} · ${s.tag}</div>
+            <div class="text-[11px] text-amber-300 font-semibold">Day ${s.day} · ${s.time} · ${s.tag}</div>
             <div class="text-sm font-bold text-white truncate">${s.emoji} ${state.lang === 'zh' ? s.titleZh : s.titleEn}</div>
             <div class="text-[11px] text-teal-200 mt-0.5">🕒 ${s.hours}</div>
           </div>
-          <a href="${mapsUrl(s.query)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-seaTeal/20 text-teal-200 border border-seaTeal/40 text-xs font-semibold shrink-0">📍 ${t.goMaps}</a>
+          <a href="${mapsUrl(s.query)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-teal-400/20 text-teal-200 border border-teal-400/40 text-xs font-semibold shrink-0">📍 ${t.goMaps}</a>
         </div>
       `).join('');
 
       const expTotal = state.expenses.reduce((sum, x) => sum + x.amount, 0);
       document.getElementById('expenseTotal').textContent = 'RM ' + expTotal.toFixed(2);
       document.getElementById('expenseList').innerHTML = state.expenses.map(x => `
-        <div class="flex items-center justify-between text-xs px-3 py-2 rounded-xl bg-black/25 border border-white/5">
+        <div class="flex items-center justify-between text-xs px-3 py-2 rounded-xl bg-black/30 border border-white/10">
           <span class="text-slate-200">${x.label}</span>
           <div class="flex items-center gap-3">
-            <span class="text-amberGold font-bold">RM ${x.amount.toFixed(2)}</span>
-            <button onclick="removeExpense(${x.id})" class="text-slate-500 hover:text-rose-400">✕</button>
+            <span class="text-amber-300 font-bold">RM ${x.amount.toFixed(2)}</span>
+            <button onclick="removeExpense(${x.id})" class="text-slate-400 hover:text-rose-400">✕</button>
           </div>
         </div>
       `).join('');
@@ -1352,7 +1367,7 @@ Searching the web
       document.getElementById('checklistContainer').innerHTML = CHECKLIST.map(c => {
         const checked = !!state.checkedTasks[c.id];
         return `
-          <label class="flex items-center gap-3 p-2.5 rounded-xl bg-black/20 border border-white/5 cursor-pointer">
+          <label class="flex items-center gap-3 p-2.5 rounded-xl bg-black/25 border border-white/10 cursor-pointer">
             <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTask('${c.id}')" class="w-4 h-4 accent-[#14b8a6]" />
             <span class="text-xs ${checked ? 'line-through text-slate-500' : 'text-slate-200'}">${state.lang === 'zh' ? c.zh : c.en}</span>
           </label>
