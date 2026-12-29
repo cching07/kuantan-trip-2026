@@ -3,565 +3,197 @@ index.html
 
 
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kuantan 2026 Year-End Road Trip Planner</title>
-  <meta name="theme-color" content="#071318" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Kuantan 2026" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d222b'/%3E%3Ccircle cx='50' cy='42' r='22' fill='%2314b8a6'/%3E%3Cpath d='M10 68 Q50 54 90 68 L90 92 L10 92 Z' fill='%23f59e0b' opacity='0.92'/%3E%3Ctext x='50' y='83' font-size='22' text-anchor='middle' fill='%23071318' font-family='sans-serif' font-weight='bold'%3EFT3%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d222b'/%3E%3Ccircle cx='50' cy='42' r='22' fill='%2314b8a6'/%3E%3Cpath d='M10 68 Q50 54 90 68 L90 92 L10 92 Z' fill='%23f59e0b' opacity='0.92'/%3E%3C/svg%3E" />
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Kuantan%202026%20Road%20Trip%22%2C%22short_name%22%3A%22Kuantan%202026%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23071318%22%2C%22theme_color%22%3A%22%2314b8a6%22%7D" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            bgDeep: '#071318',
-            cardDark: '#0d222b',
-            cardHover: '#13313d',
-            seaTeal: '#14b8a6',
-            amberGold: '#f59e0b',
-            coralAccent: '#fb7185',
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body {
-      background-color: #071318;
-      color: #f1f5f9;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-    @keyframes driveRoad {
-      0% { transform: translateX(-10%); }
-      100% { transform: translateX(110%); }
-    }
-    .moving-van {
-      animation: driveRoad 9s linear infinite;
-    }
-    @keyframes floatSoft {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-    .float-icon {
-      animation: floatSoft 3s ease-in-out infinite;
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    @media print {
-      body { background: #fff !important; color: #000 !important; }
-      .no-print { display: none !important; }
-      .print-card { border: 1px solid #cbd5e1 !important; background: #fff !important; color: #000 !important; break-inside: avoid; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuantan & Sungai Lembing Trip (31 Dec 2026 – 3 Jan 2027)</title>
+<style>
+  :root { --bg: #f6f8fb; --card: #ffffff; --primary: #0f766e; --accent: #f59e0b; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; --warn: #fef2f2; --warn-border: #ef4444; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 16px; }
+  .container { max-width: 900px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #0f766e, #115e59); color: white; padding: 24px; border-radius: 16px; margin-bottom: 16px; }
+  header h1 { font-size: 1.6rem; margin-bottom: 6px; }
+  header p { opacity: 0.92; font-size: 0.95rem; }
+  .alert { background: var(--warn); border-left: 4px solid var(--warn-border); padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 0.9rem; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tab { background: var(--card); border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--muted); }
+  .tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+  .day-section { display: none; }
+  .day-section.active { display: block; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+  .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .time { font-weight: 700; color: var(--primary); font-size: 0.9rem; }
+  .badge { font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #e6f4f1; color: var(--primary); }
+  .badge.food { background: #fef3c7; color: #92400e; }
+  .badge.stay { background: #ede9fe; color: #5b21b6; }
+  .badge.flight { background: #fee2e2; color: #991b1b; }
+  .place { font-size: 1.05rem; font-weight: 700; margin: 4px 0; }
+  .hours { font-size: 0.85rem; color: #0f766e; font-weight: 600; margin-bottom: 4px; }
+  .notes { font-size: 0.9rem; color: var(--muted); }
+  footer { text-align: center; font-size: 0.82rem; color: var(--muted); margin-top: 24px; }
+</style>
 </head>
-<body class="min-h-screen pb-16 selection:bg-seaTeal selection:text-slate-950">
-  <!-- Sticky Top Bar -->
-  <header class="sticky top-0 z-50 bg-[#071318]/90 backdrop-blur-md border-b border-teal-500/15 no-print">
-    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <span class="inline-block w-2.5 h-2.5 rounded-full bg-seaTeal shadow-[0_0_8px_#14b8a6]"></span>
-        <span class="font-bold text-sm tracking-wide text-white" data-i18n="navTitle">KUANTAN · FT3 · 2026</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <button id="langToggle" onclick="toggleLang()" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-cardDark border border-teal-400/25 text-slate-200 hover:border-seaTeal transition">
-          EN / 中文
-        </button>
-        <button onclick="window.print()" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-cardDark border border-amber-400/25 text-slate-200 hover:border-amberGold transition">
-          <span data-i18n="printBtn">PDF</span>
-        </button>
-      </div>
-    </div>
+<body>
+<div class="container">
+  <header>
+    <h1>Kuantan & Sungai Lembing Trip</h1>
+    <p>31 Dec 2026 (Thu) – 3 Jan 2027 (Sun) • With XHS Picks, Full Meals & Operation Hours</p>
   </header>
-  <main class="max-w-2xl mx-auto px-4 pt-4 space-y-5">
-    <!-- Hero Banner -->
-    <section class="relative overflow-hidden rounded-3xl p-5 bg-gradient-to-br from-[#0b2f3a] via-[#0f5c6e] to-[#0d9488]/85 border border-teal-300/20 shadow-2xl">
-      <div class="relative z-10">
-        <div class="flex items-center justify-between mb-2">
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-black/30 text-amberGold border border-amberGold/35" data-i18n="heroBadge">
-            4D3N Self-Drive · Route 3
-          </span>
-          <span id="progressCounter" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-black/35 text-white border border-white/20">
-            0 / 12
-          </span>
-        </div>
-        <h1 class="text-2xl font-extrabold tracking-tight text-white mb-1" data-i18n="heroTitle">
-          Kuantan Year-End Road Trip
-        </h1>
-        <p class="text-xs text-teal-100/95 leading-relaxed" data-i18n="heroSub">
-          31 Dec 2026 – 3 Jan 2027 · Rawang → Sungai Lembing → Kuantan → Cherating → Kemaman → KLIA T2 (AK6038)
-        </p>
-        <div class="mt-3 flex flex-wrap gap-2 text-[11px] text-white/95">
-          <span class="px-2.5 py-1 rounded-lg bg-black/25 backdrop-blur-sm">👥 2–4 Pax</span>
-          <span class="px-2.5 py-1 rounded-lg bg-black/25 backdrop-blur-sm">🛁 16F Seaview Airbnb</span>
-          <span class="px-2.5 py-1 rounded-lg bg-black/25 backdrop-blur-sm">✈️ 3 Jan AK6038 · 18:50</span>
-        </div>
-      </div>
-      <!-- Animated Moving Car along dashed road -->
-      <div class="relative h-9 mt-4 overflow-hidden">
-        <div class="absolute bottom-2 left-0 right-0 border-b-2 border-dashed border-amber-200/45"></div>
-        <div class="moving-van absolute bottom-2.5 left-0 text-2xl select-none" aria-hidden="true">🚗</div>
-      </div>
-      <!-- Progress Bar -->
-      <div class="w-full h-1.5 bg-black/30 rounded-full overflow-hidden">
-        <div id="progressBar" class="h-full bg-gradient-to-r from-amberGold to-teal-300 transition-all duration-300" style="width: 0%"></div>
-      </div>
-    </section>
-    <!-- Next Stop Highlight Card -->
-    <section id="nextStopCard" class="rounded-2xl p-4 bg-gradient-to-r from-[#0d222b] to-[#123c4a] border border-seaTeal/50 shadow-[0_0_20px_rgba(20,184,166,0.18)]">
-      <!-- Populated by JS -->
-    </section>
-    <!-- Day Filter Pills -->
-    <nav class="flex gap-2 overflow-x-auto no-scrollbar pb-1 no-print" id="dayFilters">
-      <!-- Populated by JS -->
-    </nav>
-    <!-- Itinerary List -->
-    <section id="itineraryContainer" class="space-y-6">
-      <!-- Populated by JS -->
-    </section>
-    <!-- Cash Summary Card -->
-    <section class="rounded-3xl p-5 bg-cardDark border border-teal-500/15 space-y-4 print-card">
-      <div class="flex items-center justify-between">
-        <h2 class="text-lg font-bold text-white flex items-center gap-2">
-          <span>💰</span>
-          <span data-i18n="budgetTitle">Estimated Cash & Budget (MYR)</span>
-        </h2>
-        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amberGold/15 text-amberGold border border-amberGold/30" data-i18n="budgetPerPaxBadge">Per Pax (2 Pax)</span>
-      </div>
-      <div class="grid grid-cols-2 gap-3 text-sm">
-        <div class="p-3 rounded-xl bg-black/25 border border-white/5">
-          <div class="text-slate-400 text-xs" data-i18n="catFuel">Fuel & Tolls (LPT E8)</div>
-          <div class="text-amberGold font-bold mt-0.5">RM 95 – 118</div>
-        </div>
-        <div class="p-3 rounded-xl bg-black/25 border border-white/5">
-          <div class="text-slate-400 text-xs" data-i18n="catStay">3 Nights Accommodation</div>
-          <div class="text-amberGold font-bold mt-0.5">RM 290 – 465</div>
-        </div>
-        <div class="p-3 rounded-xl bg-black/25 border border-white/5">
-          <div class="text-slate-400 text-xs" data-i18n="catActivity">Rainbow Waterfall 4WD</div>
-          <div class="text-amberGold font-bold mt-0.5">RM 60 – 80</div>
-        </div>
-        <div class="p-3 rounded-xl bg-black/25 border border-white/5">
-          <div class="text-slate-400 text-xs" data-i18n="catFood">Meals & Seafood</div>
-          <div class="text-amberGold font-bold mt-0.5">RM 225 – 325</div>
-        </div>
-      </div>
-      <div class="flex items-center justify-between pt-3 border-t border-white/10">
-        <span class="text-xs text-slate-300" data-i18n="budgetTotalLabel">Est. Total per Pax (excl. flights)</span>
-        <span class="text-lg font-extrabold text-amberGold">RM 710 – 1,115</span>
-      </div>
-    </section>
-    <!-- Pre-Trip Checklist -->
-    <section class="rounded-3xl p-5 bg-cardDark border border-teal-500/15 space-y-3 print-card">
-      <div class="flex items-center justify-between">
-        <h2 class="text-lg font-bold text-white flex items-center gap-2">
-          <span>✅</span>
-          <span data-i18n="checklistTitle">Pre-Trip Checklist</span>
-        </h2>
-        <button onclick="resetAll()" class="text-[11px] text-slate-400 hover:text-amberGold underline no-print" data-i18n="resetBtn">Reset Progress</button>
-      </div>
-      <div id="checklistContainer" class="space-y-2">
-        <!-- Populated by JS -->
-      </div>
-    </section>
-    <footer class="text-center text-[11px] text-slate-500 pt-2">
-      Kuantan 2026 Year-End Road Trip · Saved locally in your browser
-    </footer>
-  </main>
-  <script>
-    const STORAGE_KEY = 'kuantan_roadtrip_2026_v2';
-    const I18N = {
-      en: {
-        navTitle: 'KUANTAN · FT3 · 2026',
-        printBtn: 'PDF',
-        heroBadge: '4D3N Self-Drive · Route 3',
-        heroTitle: 'Kuantan Year-End Road Trip',
-        heroSub: '31 Dec 2026 – 3 Jan 2027 · Rawang → Sungai Lembing → Kuantan → Cherating → Kemaman → KLIA T2 (AK6038)',
-        nextStopLabel: 'NEXT STOP',
-        allDoneTitle: 'Trip Complete! Safe flight to JB ✈️',
-        allDoneSub: 'All stops checked in. Ready for AK6038!',
-        goMaps: 'Go',
-        checkIn: 'Check In',
-        checked: 'Done',
-        allDays: 'All',
-        budgetTitle: 'Estimated Cash & Budget (MYR)',
-        budgetPerPaxBadge: 'Per Pax (2 Pax)',
-        catFuel: 'Fuel & Tolls (LPT E8)',
-        catStay: '3 Nights Accommodation',
-        catActivity: 'Rainbow Waterfall 4WD',
-        catFood: 'Meals & Seafood',
-        budgetTotalLabel: 'Est. Total per Pax (excl. flights)',
-        checklistTitle: 'Pre-Trip Checklist',
-        resetBtn: 'Reset Progress',
-        notesLabel: 'Notes & Tips',
-        airbnbLink: 'View Airbnb Listing'
-      },
-      zh: {
-        navTitle: '关丹 · 3号公路 · 2026',
-        printBtn: '导出 PDF',
-        heroBadge: '4天3夜自驾 · 3号公路',
-        heroTitle: '关丹跨年自驾之旅',
-        heroSub: '2026.12.31 – 2027.01.03 · 万挠 → 双溪林明 → 关丹 → 奇拉廷 → 甘马挽 → KLIA T2 (AK6038)',
-        nextStopLabel: '下一站',
-        allDoneTitle: '行程全部完成！祝飞行顺利 ✈️',
-        allDoneSub: '所有景点已打卡，准备搭乘 AK6038 飞往新山！',
-        goMaps: '导航',
-        checkIn: '打卡',
-        checked: '已完成',
-        allDays: '全部',
-        budgetTitle: '行程预算估算 (MYR)',
-        budgetPerPaxBadge: '人均 (按2人算)',
-        catFuel: '汽油与过路费 (LPT E8)',
-        catStay: '3晚住宿费用',
-        catActivity: '彩虹瀑布四驱车团',
-        catFood: '餐饮与海鲜大餐',
-        budgetTotalLabel: '人均总计 (不含机票)',
-        checklistTitle: '行前准备清单',
-        resetBtn: '重置进度',
-        notesLabel: '行程笔记与贴士',
-        airbnbLink: '查看 Airbnb 房源'
-      }
-    };
-    const DAYS = [
-      {
-        id: 1,
-        labelEn: 'Day 1',
-        labelZh: '第1天',
-        date: '31 Dec 2026 (Thu)',
-        titleEn: 'Rawang → Sungai Lembing',
-        titleZh: '万挠出发 → 双溪林明',
-        gradient: 'from-emerald-900/90 via-teal-900/85 to-cyan-800/75',
-        svg: `<svg class="w-8 h-8 float-icon text-amberGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17h18M5 17l2-6h10l2 6M7 11l1.5-4h7L17 11"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>`
-      },
-      {
-        id: 2,
-        labelEn: 'Day 2',
-        labelZh: '第2天',
-        date: '1 Jan 2027 (Fri)',
-        titleEn: 'Rainbow Waterfall → Kuantan Seaview',
-        titleZh: '彩虹瀑布 → 关丹海景公寓',
-        gradient: 'from-sky-900/90 via-cyan-900/85 to-teal-800/75',
-        svg: `<svg class="w-8 h-8 float-icon text-cyan-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`
-      },
-      {
-        id: 3,
-        labelEn: 'Day 3',
-        labelZh: '第3天',
-        date: '2 Jan 2027 (Sat)',
-        titleEn: 'Route 3 Coastal Drive → Kemaman',
-        titleZh: '3号公路海岸自驾 → 甘马挽',
-        gradient: 'from-amber-900/90 via-orange-900/85 to-rose-800/75',
-        svg: `<svg class="w-8 h-8 float-icon text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`
-      },
-      {
-        id: 4,
-        labelEn: 'Day 4',
-        labelZh: '第4天',
-        date: '3 Jan 2027 (Sun)',
-        titleEn: 'Kuantan → KLIA T2 (AK6038)',
-        titleZh: '关丹返程 → KLIA T2 搭机',
-        gradient: 'from-slate-900/95 via-teal-950/85 to-cyan-900/75',
-        svg: `<svg class="w-8 h-8 float-icon text-teal-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.2-1.1.7l-1.2 2.6L9 13l-2.5 2.5-2.5-.5-1.5 1.5L6 18l1.5 3.5 1.5-1.5-.5-2.5L11 15l3.5 6.5 2.6-1.2c.5-.2.8-.6.7-1.1z"/></svg>`
-      }
-    ];
-    const STOPS = [
-      {
-        id: 's1', day: 1, time: '11:00', emoji: '🚗', driveEn: '3.5–4h drive', driveZh: '车程约 3.5-4 小时', cash: 'RM 90/car',
-        titleEn: 'Depart Rawang → LPT E8',
-        titleZh: '万挠墓园出发上 E8 大道',
-        notesEn: 'Take LATAR/MRR2 to Gombak Toll onto East Coast Expressway (LPT E8). Heavy holiday traffic expected on New Year Eve.',
-        notesZh: '经 LATAR/MRR2 接 Gombak 收费站上东海岸大道（LPT E8）。跨年前夕出城车流多，建议预留缓冲时间。',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Rawang+Selangor+Malaysia'
-      },
-      {
-        id: 's2', day: 1, time: '13:00', emoji: '🍜', driveEn: '2h from Rawang', driveZh: '距万挠约 2 小时', cash: 'RM 20/pax',
-        titleEn: 'Temerloh R&R Lunch Break',
-        titleZh: '淡马鲁休息站午餐与加油',
-        notesEn: 'Pit stop along LPT E8 for lunch, restroom, and refuel before exiting at Kuantan towards Sungai Lembing.',
-        notesZh: '沿途休息站简餐、上厕所并检查油量，随后在 Kuantan 出口下高速往双溪林明。',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=R%26R+Temerloh+Pahang'
-      },
-      {
-        id: 's3', day: 1, time: '15:30', emoji: '🏡', driveEn: '1.5h from R&R', driveZh: '距休息站约 1.5 小时', cash: 'RM 110–190/pax',
-        titleEn: 'LiLLA Waterfall Retreat (Check-In)',
-        titleZh: '入住 LiLLA Waterfall Retreat',
-        notesEn: '189 Jalan Jeram Akar, Sungai Lembing. Confirm 4WD pickup time for tomorrow morning Rainbow Waterfall tour.',
-        notesZh: '抵达双溪林明民宿办理入住，务必提前向前台确认明早彩虹瀑布四驱车接送集合时间。',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=LiLLA+Waterfall+Retreat+Sungai+Lembing'
-      },
-      {
-        id: 's4', day: 1, time: '17:00', emoji: '🌉', driveEn: '5 min drive', driveZh: '车程约 5 分钟', cash: 'RM 25/pax',
-        titleEn: 'Lembing Town & Hakka Dinner',
-        titleZh: '林明吊桥漫步与客家晚餐',
-        notesEn: 'Stroll across Kolong Pahat Suspension Bridge, see the Big Tree, and enjoy Hakka dishes + Tau Fu Fah. Bring a light jacket for cool night air.',
-        notesZh: '走林明吊桥、看百年大树，晚餐享用客家菜与山水豆腐花。山区夜晚微凉，记得带外套和防蚊液。',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sungai+Lembing+Suspension+Bridge'
-      },
-      {
-        id: 's5', day: 2, time: '06:00', emoji: '🌈', driveEn: '4WD Tour', driveZh: '四驱车跟团', cash: 'RM 60–80/pax',
-        titleEn: 'Rainbow Waterfall 4WD Tour',
-        titleZh: '林明彩虹瀑布四驱车半日团',
-        notesEn: '1km river trek after 4WD ride. Best rainbow appears 09:00–10:00. Wear grip shoes (Adidas Kampung) & bring dry clothes. Monsoon note: verify weather night before.',
-        notesZh: '坐四驱车进雨林后涉水徒步约 1 公里，最佳彩虹时段 09:00–10:00。穿防滑鞋并带干衣服。雨季出发前需确认天气。',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Lembing+Rainbow+Waterfall'
-      },
-      {
-        id: 's6', day: 2, time: '14:30', emoji: '🛁', driveEn: '50 min drive', driveZh: '车程约 50 分钟', cash: 'RM 180–275/pax',
-        titleEn: 'Imperium Residence · Seaview Studio',
-        titleZh: '入住 Imperium Residence 浴缸海景房',
-        notesEn: 'BAthTUB Seaview King Bed Studio (4 Pax, 16th Floor, Free Parking, 1 King + 2 floor mattresses). Enjoy sunrise & Level 5 BBQ/Sauna facilities!',
-        notesZh: '16楼浴缸海景 Studio（1张大床+2张地垫，含免费停车）。早上可直接从房间看海景日出，5楼有桑拿与BBQ设施。',
-        extraUrl: 'https://www.airbnb.com.sg/rooms/1128183050679161985',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Imperium+Residence+Kuantan'
-      },
-      {
-        id: 's7', day: 2, time: '18:00', emoji: '🦐', driveEn: '5 min drive', driveZh: '车程约 5 分钟', cash: 'RM 60–100/pax',
-        titleEn: 'Tanjung Lumpur Seafood Village',
-        titleZh: 'Tanjung Lumpur 烤鱼海鲜大餐',
-        notesEn: 'Dinner at Restoran Ana Ikan Bakar Petai or nearby seafood stalls. Arrive before 18:00 on New Year Day to beat the queue.',
-        notesZh: '前往海鲜村吃烤鱼（Ikan Bakar）和海鲜。元旦晚餐人多，建议 18:00 前到店占座。',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tanjung+Lumpur+Kuantan'
-      },
-      {
-        id: 's8', day: 3, time: '09:30', emoji: '🌊', driveEn: '15 min drive', driveZh: '车程约 15 分钟', cash: 'RM 15/pax',
-        titleEn: 'Teluk Cempedak Boardwalk',
-        titleZh: 'Teluk Cempedak 海滩栈道散步',
-        notesEn: 'Morning sea breeze and coffee along the coastal boardwalk. Monsoon waves are strong—photos only, no swimming.',
-        notesZh: '关丹地标海滩栈道吹风喝咖啡。季候风海浪大，栈道拍照即可，切勿下海。',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Teluk+Cempedak+Kuantan'
-      },
-      {
-        id: 's9', day: 3, time: '12:00', emoji: '🛣️', driveEn: '40 min drive', driveZh: '车程约 40 分钟', cash: 'Free',
-        titleEn: 'Route 3 Drive → Cherating',
-        titleZh: '3号公路海岸自驾 → 奇拉廷',
-        notesEn: 'Scenic Federal Route 3 (FT3) coastal road north to Cherating turtle sanctuary & relaxed surf village.',
-        notesZh: '开启 3 号公路（FT3）沿海自驾，途经奇拉廷海龟保育中心与海边冲浪村。',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Cherating+Kuantan'
-      },
-      {
-        id: 's10', day: 3, time: '13:30', emoji: '🦀', driveEn: '20 min drive', driveZh: '车程约 20 分钟', cash: 'RM 35/pax',
-        titleEn: 'Kemaman · Hai Peng & Stuffed Crab',
-        titleZh: '甘马挽 · 海滨咖啡与酿蟹',
-        notesEn: 'Cross into Terengganu (Chukai) for traditional Hainanese coffee/toast at Hai Peng Kopitiam and Tong Juan Stuffed Crab.',
-        notesZh: '进入登嘉楼州界甘马挽，必吃海滨咖啡店（Hai Peng Kopitiam）南洋咖啡烤面包与 Tong Juan 酿蟹。',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Hai+Peng+Kopitiam+Kemaman'
-      },
-      {
-        id: 's11', day: 3, time: '18:00', emoji: '🛍️', driveEn: '50 min return', driveZh: '返程约 50 分钟', cash: 'RM 50/pax',
-        titleEn: 'Kuantan Souvenirs & Refuel',
-        titleZh: '关丹市区买鱼饼手信与加油',
-        notesEn: 'Buy Keropok Lekor & salted fish near East Coast Mall. Top up full tank of petrol tonight for tomorrow airport run.',
-        notesZh: '在 East Coast Mall 周边用餐并采购咸鱼、鱼饼（Keropok）手信。晚上顺便加满油箱！',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=East+Coast+Mall+Kuantan'
-      },
-      {
-        id: 's12', day: 4, time: '12:00', emoji: '✈️', driveEn: '3.5–4h (297 km)', driveZh: '车程约 3.5-4 小时', cash: 'RM 40–125/pax',
-        titleEn: 'Depart Kuantan → KLIA T2 (AK6038)',
-        titleZh: '准时出发直奔 KLIA T2 搭机',
-        notesEn: 'STRICT DEADLINE: Leave by 12:00 via LPT E8 → Karak → SUKE/ELITE. Reach KLIA T2 by 16:30. Flight AK6038 KL–JB departs 18:50, arrives 19:45.',
-        notesZh: '【时间红线】最迟 12:00 从关丹出发，16:30 前抵达 KLIA T2。亚航 AK6038 于 18:50 起飞，19:45 抵达新山（JB）。',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Kuala+Lumpur+International+Airport+Terminal+2'
-      }
-    ];
-    const CHECKLIST = [
-      { id: 'c1', en: 'Check wipers & tire tread (monsoon rain)', zh: '检查雨刷与轮胎胎纹（雨季防滑）' },
-      { id: 'c2', en: "Top up Touch 'n Go / RFID (min RM 80)", zh: "Touch 'n Go / RFID 充值（至少 RM 80）" },
-      { id: 'c3', en: 'Pack grip shoes & dry clothes for waterfall', zh: '准备防滑涉水鞋与替换干衣物（瀑布用）' },
-      { id: 'c4', en: 'Bring waterproof phone pouch & umbrella', zh: '随身携带防水手机袋、雨衣或折伞' },
-      { id: 'c5', en: 'Confirm 4WD tour with LiLLA Retreat', zh: '提前与 LiLLA 民宿确认彩虹瀑布四驱车团' },
-      { id: 'c6', en: 'Online check-in for AK6038 (KL–JB)', zh: '提前完成亚航 AK6038 线上值机' },
-      { id: 'c7', en: 'Confirm KLIA T2 parking / rental drop-off', zh: '确认 KLIA T2 停车或租车交车点' }
-    ];
-    let state = {
-      lang: 'zh',
-      activeDay: 'all',
-      checkedStops: {},
-      checkedTasks: {},
-      expandedStops: {}
-    };
-    function loadState() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) state = { ...state, ...JSON.parse(saved) };
-      } catch (e) {}
-    }
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
-    }
-    function toggleLang() {
-      state.lang = state.lang === 'en' ? 'zh' : 'en';
-      saveState();
-      render();
-    }
-    function setDayFilter(day) {
-      state.activeDay = day;
-      saveState();
-      render();
-    }
-    function toggleStop(id, e) {
-      if (e) e.stopPropagation();
-      state.checkedStops[id] = !state.checkedStops[id];
-      saveState();
-      render();
-    }
-    function toggleExpand(id) {
-      state.expandedStops[id] = !state.expandedStops[id];
-      saveState();
-      render();
-    }
-    function toggleTask(id) {
-      state.checkedTasks[id] = !state.checkedTasks[id];
-      saveState();
-      render();
-    }
-    function resetAll() {
-      const msg = state.lang === 'zh' ? '确定要重置所有打卡与清单进度吗？' : 'Reset all check-ins and checklist items?';
-      if (confirm(msg)) {
-        state.checkedStops = {};
-        state.checkedTasks = {};
-        saveState();
-        render();
-      }
-    }
-    function render() {
-      const t = I18N[state.lang];
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (t[key]) el.textContent = t[key];
-      });
-      const total = STOPS.length;
-      const doneCount = STOPS.filter(s => state.checkedStops[s.id]).length;
-      document.getElementById('progressCounter').textContent = `${doneCount} / ${total}`;
-      document.getElementById('progressBar').style.width = `${(doneCount / total) * 100}%`;
-      const nextStop = STOPS.find(s => !state.checkedStops[s.id]);
-      const nextCard = document.getElementById('nextStopCard');
-      if (nextStop) {
-        nextCard.innerHTML = `
-          <div class="flex items-start justify-between gap-3">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2 mb-1">
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-seaTeal text-slate-950 tracking-wider">${t.nextStopLabel}</span>
-                <span class="text-xs font-mono text-amberGold">${nextStop.time}</span>
-                <span class="text-[11px] text-slate-400">· Day ${nextStop.day}</span>
-              </div>
-              <h3 class="text-base font-bold text-white truncate">${nextStop.emoji} ${state.lang === 'zh' ? nextStop.titleZh : nextStop.titleEn}</h3>
-              <p class="text-xs text-slate-300 mt-1 line-clamp-2">${state.lang === 'zh' ? nextStop.notesZh : nextStop.notesEn}</p>
-            </div>
-            <div class="flex flex-col gap-1.5 shrink-0">
-              <a href="${nextStop.mapUrl}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white text-center border border-white/15">
-                📍 ${t.goMaps}
-              </a>
-              <button onclick="toggleStop('${nextStop.id}')" class="px-3 py-1.5 rounded-xl bg-seaTeal hover:bg-teal-400 text-xs font-bold text-slate-950 shadow">
-                ✓ ${t.checkIn}
-              </button>
-            </div>
-          </div>
-        `;
-      } else {
-        nextCard.innerHTML = `
-          <div class="text-center py-2">
-            <div class="text-lg font-extrabold text-amberGold">${t.allDoneTitle}</div>
-            <p class="text-xs text-slate-300 mt-1">${t.allDoneSub}</p>
-          </div>
-        `;
-      }
-      const filtersEl = document.getElementById('dayFilters');
-      const pills = [
-        { id: 'all', label: t.allDays },
-        ...DAYS.map(d => ({ id: d.id, label: state.lang === 'zh' ? d.labelZh : d.labelEn }))
-      ];
-      filtersEl.innerHTML = pills.map(p => {
-        const active = String(state.activeDay) === String(p.id);
-        return `
-          <button onclick="setDayFilter('${p.id}')"
-            class="px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors border ${active ? 'bg-seaTeal text-slate-950 border-seaTeal shadow-[0_0_12px_rgba(20,184,166,0.35)]' : 'bg-cardDark text-slate-300 border-white/10 hover:border-white/30'}">
-            ${p.label}
-          </button>
-        `;
-      }).join('');
-      const container = document.getElementById('itineraryContainer');
-      const visibleDays = state.activeDay === 'all' ? DAYS : DAYS.filter(d => String(d.id) === String(state.activeDay));
-      container.innerHTML = visibleDays.map(day => {
-        const dayStops = STOPS.filter(s => s.day === day.id);
-        const stopsHtml = dayStops.map(s => {
-          const isDone = !!state.checkedStops[s.id];
-          const isExp = !!state.expandedStops[s.id];
-          return `
-            <div class="print-card rounded-2xl bg-cardDark border ${isDone ? 'border-emerald-400/40 opacity-75' : 'border-white/10'} overflow-hidden transition-colors">
-              <div onclick="toggleExpand('${s.id}')" class="p-3.5 flex items-center gap-3 cursor-pointer">
-                <button onclick="toggleStop('${s.id}', event)" class="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${isDone ? 'bg-emerald-400 border-emerald-400 text-slate-950' : 'border-white/30 hover:border-seaTeal'}">
-                  ${isDone ? '<span class="text-xs font-bold">✓</span>' : ''}
-                </button>
-                <div class="w-9 h-9 rounded-xl bg-black/30 flex items-center justify-center text-lg shrink-0 border border-white/5">
-                  ${s.emoji}
-                </div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center gap-2 text-[11px]">
-                    <span class="font-mono font-bold text-teal-300">${s.time}</span>
-                    <span class="text-slate-400">· ${state.lang === 'zh' ? s.driveZh : s.driveEn}</span>
-                  </div>
-                  <div class="text-sm font-bold text-white truncate ${isDone ? 'line-through text-slate-400' : ''}">
-                    ${state.lang === 'zh' ? s.titleZh : s.titleEn}
-                  </div>
-                </div>
-                <div class="flex flex-col items-end gap-1 shrink-0">
-                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amberGold/15 text-amberGold border border-amberGold/30 whitespace-nowrap">
-                    ${s.cash}
-                  </span>
-                  <span class="text-[10px] text-slate-500">${isExp ? '▲' : '▼'}</span>
-                </div>
-              </div>
-              ${isExp ? `
-                <div class="px-4 pb-3.5 pt-1 border-t border-white/5 bg-black/20 text-xs text-slate-300 space-y-2.5">
-                  <div class="text-[11px] font-semibold text-slate-400">${t.notesLabel}</div>
-                  <p class="leading-relaxed">${state.lang === 'zh' ? s.notesZh : s.notesEn}</p>
-                  <div class="flex flex-wrap gap-2 pt-1 no-print">
-                    <a href="${s.mapUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-seaTeal/20 hover:bg-seaTeal/30 text-teal-200 border border-seaTeal/40 font-semibold text-xs">
-                      📍 ${t.goMaps} (Google Maps)
-                    </a>
-                    ${s.extraUrl ? `<a href="${s.extraUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amberGold/15 hover:bg-amberGold/25 text-amberGold border border-amberGold/40 font-semibold text-xs">🛁 ${t.airbnbLink}</a>` : ''}
-                  </div>
-                </div>
-              ` : ''}
-            </div>
-          `;
-        }).join('');
-        return `
-          <div class="space-y-3">
-            <div class="rounded-2xl p-4 bg-gradient-to-r ${day.gradient} border border-white/15 flex items-center justify-between shadow-lg">
-              <div>
-                <div class="text-[11px] font-bold uppercase tracking-wider text-white/80">${state.lang === 'zh' ? day.labelZh : day.labelEn} · ${day.date}</div>
-                <h2 class="text-base font-extrabold text-white mt-0.5">${state.lang === 'zh' ? day.titleZh : day.titleEn}</h2>
-              </div>
-              <div class="shrink-0">${day.svg}</div>
-            </div>
-            <div class="space-y-2.5">${stopsHtml}</div>
-          </div>
-        `;
-      }).join('');
-      const clEl = document.getElementById('checklistContainer');
-      clEl.innerHTML = CHECKLIST.map(c => {
-        const checked = !!state.checkedTasks[c.id];
-        return `
-          <label class="flex items-center gap-3 p-2.5 rounded-xl bg-black/20 border border-white/5 cursor-pointer hover:border-white/20">
-            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTask('${c.id}')" class="w-4 h-4 accent-[#14b8a6] rounded cursor-pointer" />
-            <span class="text-xs ${checked ? 'line-through text-slate-500' : 'text-slate-200'}">${state.lang === 'zh' ? c.zh : c.en}</span>
-          </label>
-        `;
-      }).join('');
-    }
-    loadState();
-    render();
-  </script>
+  <div class="alert">
+    <strong>Monsoon & Season Reminders:</strong> Baby turtle release is out of season. No swimming at Teluk Cempedak (monsoon waves). Check <em>PublicInfoBanjir</em> & <em>JKR Bencana</em> before driving LPT E8 / Route 3. Leave Kuantan by <strong>12:00 on 3 Jan</strong> for AK6038 (18:50).
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showDay('day1', this)">Day 1 (31 Dec)</button>
+    <button class="tab" onclick="showDay('day2', this)">Day 2 (1 Jan)</button>
+    <button class="tab" onclick="showDay('day3', this)">Day 3 (2 Jan)</button>
+    <button class="tab" onclick="showDay('day4', this)">Day 4 (3 Jan)</button>
+  </div>
+  <div id="day1" class="day-section active">
+    <div class="card">
+      <div class="card-top"><span class="time">11:00</span><span class="badge">Start</span></div>
+      <div class="place">Rawang Departure</div>
+      <div class="hours">Hours: 24 hours (Highway)</div>
+      <div class="notes">Depart Rawang via LPT E8. Drive ~3.5–4h to Sungai Lembing. Est. RM 90 fuel + toll.</div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="time">13:00</span><span class="badge food">Lunch</span></div>
+      <div class="place">Temerloh R&amp;R</div>
+      <div class="hours">Hours: 24 hours</div>
+      <div class="notes">Lunch and refuel stop on LPT E8. Est. RM 20/pax.</div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="time">15:30</span><span class="badge stay">Stay</span></div>
+      <div class="place">LiLLA Waterfall Retreat</div>
+      <div class="hours">Check-in: 15:00 (confirm directly with host)</div>
+      <div class="notes">189 Jalan Jeram Akar, Sungai Lembing. Confirm 4WD pickup time for Rainbow Waterfall.</div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="time">17:00</span><span class="badge">Sightseeing</span></div>
+      <div class="place">Sungai Lembing Town Walk</div>
+      <div class="hours">Hours: Open daily</div>
+      <div class="notes">Suspension bridge and Big Tree stroll.</div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="time">18:30</span><span class="badge food">Dinner</span></div>
+      <div class="place">Hakka Family Restaurant</div>
+      <div class="hours">Hours: Mon–Sun 12:00 PM – 10:00 PM</div>
+      <div class="notes">Day 1 Hakka dinner in Sungai Lembing. Est. RM 25/pax.</div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="time">19:30</span><span class="badge food">Dessert</span></div>
+      <div class="place">JiaChuanSerPu Tau Fu Fah &amp; Coconut Biscuit</div>
+      <div class="hours">Hours: Mon–Sun 7:30 AM – 7:30 PM</div>
+      <div class="notes">Arrive before 19:30 for famous Sungai Lembing tau fu fah.</div>
+    </div>
+  </div>
+  <div id="day2" class="day-section">
+    <div class="card">
+      <div class="card-top"><span class="time">06:00</span><span class="badge food">Breakfast + Activity</span></div>
+      <div class="place">Rainbow Waterfall 4WD Tour</div>
+      <div class="hours">Tour Window: 6:00 AM – 12:30 PM (Best rainbow 09:00–10:00)</div>
+      <div class="notes">Guided 4WD + 1km trek. Breakfast (instant noodles &amp; hot drinks) provided at waterfall. Bring grip shoes &amp; dry clothes. Est. RM 60–80/pax.</div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="time">12:45</span><span class="badge food">Lunch</span></div>
+      <div class="place">Sungai Lembing Food Industries</div>
+      <div class="hours">Hours: Mon–Sun 6:00 AM – 9:30 PM</div>
+      <div class="notes">Easy Day 2 lunch stop in Sungai Lembing before the ~50 min drive to Kuantan.</div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="time">14:30</span><span class="badge stay">Stay</span></div>
+      <div class="place">Imperium Residence Kuantan</div>
+      <div class="hours">Hours: Open 24 hours (1–3 Jan 2027)</div>
+      <div class="notes">16F Seaview Studio Airbnb, free parking.</div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="time">15:45</span><span class="badge food">Café</span></div>
+      <div class="place">Kula Cakes</div>
+      <div class="hours">Hours: Mon–Sun 10:00 AM – 6:00 PM</div>
+      <div class="notes">XHS favorite for mango cheesecake (indoor/rain-friendly).</div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="time">17:00</span><span class="badge">Sightseeing</span></div>
+      <div class="place">Kuantan 188 Tower</div>
+      <div class="hours">Hours: Mon–Thu 10:00 AM – 10:00 PM; Fri–Sun 10:00 AM – 12:00 AM</div>
+      <div class="notes">Sunset/evening views &amp; riverside walk before seafood dinner.</div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="time">18:00</span><span class="badge food">Dinner</span></div>
+      <div class="place">Restoran Ana Ikan Bakar Petai (Tanjung Lumpur)</div>
+      <div class="hours">Hours: Mon–Sun 4:00 PM – 11:30 PM</div>
+      <div class="notes">Ikan Bakar &amp; seafood dinner. Arrive before 18:00. Est. RM 60–100/pax.</div>
+    </div>
+  </div>
+  <div id="day3" class="day-section">
+    <div class="card">
+      <div class="card-top"><span class="time">08:30</span><span class="badge food">Breakfast</span></div>
+      <div class="place">Nasi Kerabu Mekla / Restoran Singrena</div>
+      <div class="hours">Mekla: Mon–Wed &amp; Fri–Sun 7:30 AM – 4:00 PM (Closed Thu) | Singrena: Mon &amp; Thu–Sun 7:30 AM – 3:00 PM; Wed 7:30 AM – 3:30 PM (Closed Tue)</div>
+      <div class="notes">Pick either Nasi Kerabu (Mekla) or curry noodles &amp; stuffed yong tau foo (Singrena). Both open on Saturday.</div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="time">09:45</span><span class="badge">Sightseeing</span></div>
+      <div class="place">Teluk Cempedak Beach</div>
+      <div class="hours">Hours: Open daily</div>
+      <div class="notes">Boardwalk walk &amp; coffee. Photos only due to monsoon waves. Est. RM 15/pax.</div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="time">11:15</span><span class="badge food">Snack</span></div>
+      <div class="place">Satar &amp; Otak-otak Abg Koboi (Beserah)</div>
+      <div class="hours">Hours: Mon–Sat 9:00 AM – 7:00 PM; Sun 9:00 AM – 6:00 PM</div>
+      <div class="notes">Coastal grilled satar &amp; otak-otak along Route 3 toward Cherating.</div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="time">12:00</span><span class="badge">Route 3</span></div>
+      <div class="place">Cherating Beach Coastal Drive</div>
+      <div class="hours">Hours: Open daily</div>
+      <div class="notes">Scenic drive along FT3. Baby turtle release is out of season.</div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="time">13:30</span><span class="badge food">Lunch / Coffee</span></div>
+      <div class="place">Kedai kopi Hai Peng &amp; Tong Juan Restaurant (Kemaman)</div>
+      <div class="hours">Hai Peng: Mon–Thu &amp; Sat–Sun 7:00 AM – 4:00 PM (Closed Fri) | Tong Juan: Mon–Thu &amp; Sat–Sun 11:30 AM – 8:30 PM (Closed Fri)</div>
+      <div class="notes">Kopi &amp; toast at Hai Peng, then stuffed crab lunch at Tong Juan. Both open on Saturday. Est. RM 35/pax.</div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="time">16:30</span><span class="badge food">Café</span></div>
+      <div class="place">Micasa Café by the River</div>
+      <div class="hours">Hours: Sat–Sun 11:00 AM – 10:00 PM; Mon–Tue &amp; Thu–Fri 12:00 PM – 10:00 PM (Closed Wed)</div>
+      <div class="notes">Indoor/covered riverside coffee break after returning from Kemaman.</div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="time">18:00</span><span class="badge">Shopping / Backup</span></div>
+      <div class="place">East Coast Mall</div>
+      <div class="hours">Hours: Mon–Sun 10:00 AM – 10:00 PM</div>
+      <div class="notes">Air-conditioned rainy-day backup, dinner &amp; souvenir stop (keropok lekor/salted fish). Refuel full tank tonight. Est. RM 50/pax.</div>
+    </div>
+  </div>
+  <div id="day4" class="day-section">
+    <div class="card">
+      <div class="card-top"><span class="time">12:00</span><span class="badge flight">Departure</span></div>
+      <div class="place">Depart Kuantan for KLIA Terminal 2</div>
+      <div class="hours">Drive time: ~3.5–4 hours via LPT E8</div>
+      <div class="notes">Leave by 12:00 (or earlier if heavy rain slows Karak / LPT E8).</div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="time">16:00</span><span class="badge flight">Flight</span></div>
+      <div class="place">KLIA Terminal 2 — AK6038 (KL–JB)</div>
+      <div class="hours">Flight: 18:50 – 19:45 (3 Jan 2027)</div>
+      <div class="notes">Arrive early for check-in/bag drop.</div>
+    </div>
+  </div>
+  <footer>Updated with verified operation hours • 29 Dec 2026</footer>
+</div>
+<script>
+function showDay(id, btn) {
+  document.querySelectorAll('.day-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
 </body>
 </html>
 Displaying index.html.
