@@ -1,733 +1,7 @@
 
-Gemini
-New chat
-Library
-Images
-Scheduled
-Students
-
-More
-New notebook
-2027 Kuantan
-Trip
-Financial
-All notebooks
-Daily Tech and AI Headlines
-Toshiba Washer E3 Error
-Conversation with Gemini
-https://www.airbnb.com.sg/rooms/1128183050679161985?source_impression_id=p3_1798271932_P38SzptZhISnvb_p
-
-1 -3 Jan i stay here
-
-help me create for kuanta trip
-
-I have built your Kuantan 2026 Year-End Road Trip planner following your exact single-file web app template and Google My Maps CSV specification, updated with your 1–3 Jan 2027 Airbnb stay (BAthTUB Seaview King Bed Studio | 4 Pax | Kuantan at Imperium Residence Kuantan, 16th floor with free parking and sunrise views).
-
-Generated Files
-Interactive Mobile-First Web App (index.html): Single-file HTML ready to host directly on GitHub Pages, featuring:
-
-Sunset dark-neon aesthetic (#0c0416 background, #1a0b2e cards, #f43f8e pink accent, #facc15 gold cash chips) via Tailwind CSS CDN.
-
-Animated moving car along a dashed road in the hero banner + live check-in progress counter (X / 12).
-
-Bilingual EN / 中文 switcher, Print / PDF button, Next Stop highlight card, and day filter pills (All, Day 1–4).
-
-Expandable stop cards with Google Maps navigation links, your direct Airbnb listing link on Day 2, cash summary (MYR), and an interactive pre-trip checklist saved under localStorage key kuantan_roadtrip_2026_v1.
-
-PWA-ready with inline SVG favicon, Apple touch icon, and web app manifest.
-
-Google My Maps Import (2026_Kuantan_mymaps_v1.csv): Formatted with exact columns "Name","Latitude","Longitude","Day","Date","Time","Category","Notes" and bilingual notes (drive times, MYR estimates, and practical tips) covering your route from Rawang to LiLLA Waterfall Retreat @ Sungai Lembing,Kuantan, Lembing Rainbow Waterfall, Imperium Residence Kuantan, Tanjung lumpur, Teluk Cempedak, Cherating, and Kuala Lumpur International Airport Terminal 2 (KLIA T2) for your 3 Jan AK6038 flight.
-
-HTML icon
-index
- HTML 
-CSV icon
-2026_Kuantan_mymaps_v1
- CSV 
-Quick Deployment Tip
-Upload index.html to a GitHub repository, enable Settings → Pages → Deploy from branch (main), and share the live link with your group—everyone can tap "Add to Home Screen" on iOS or Android. For the map, open Google My Maps → Create a new map → Import and upload 2026_Kuantan_mymaps_v1.csv.
-
-i have this in my trip do i need to create a new repo ?
-
-Yes — create a new repo (for example, kuantan-trip-2026).
-
-Your screenshot shows cching07/bangkok-trip-2027 with its own index.html at the root. Because GitHub Pages serves one site per repository root, putting the Kuantan index.html into bangkok-trip-2027 would overwrite your Bangkok planner.
-
-Why a Separate Repo Is Better
-Clean URLs: [https://cching07.github.io/kuantan-trip-2026/](https://cching07.github.io/kuantan-trip-2026/) stays separate from [https://cching07.github.io/bangkok-trip-2027/](https://cching07.github.io/bangkok-trip-2027/).
-
-Independent localStorage & PWA state: Each trip keeps its own check-ins, manifest, and home-screen shortcut without colliding.
-
-Easy sharing: You can send only the Kuantan link to your road-trip group.
-
-Quick Setup
-On GitHub, click New repository and name it kuantan-trip-2026 (Public, matching your Bangkok setup).
-
-Upload the Kuantan index.html (and optionally 2026_Kuantan_mymaps_v1.csv).
-
-Go to Settings → Pages, set source to Deploy from a branch (main / / (root)), and save.
-
-2026 Kuanta put my htlm and csv into my drive folder
-
-Created the 2026 Kuantan folder in your Google Drive and uploaded both files into it:
-[drive-uploaded-file-1J_otvleoc9wZUraM3205ek2NWDTjOFHx]
-
-index.html — Single-file mobile-first road trip planner (with your 1–3 Jan Airbnb stay, bilingual EN/中文 toggle, and localStorage check-ins).
-[drive-uploaded-file-1yw_L_m_LBxP_b7x7wLkNAQgoYMW_kron]
-
-2026_Kuantan_mymaps_v1.csv — Google My Maps import file with coordinates, dates, categories, and bilingual notes.
-[drive-uploaded-file-1JqsmljG2MWnnuHqDmJujeP0xZ2wiC7G0]
-
-i updaload to github how to get the html link in github
-
-To get the live webpage link for your uploaded index.html on GitHub, you need to enable GitHub Pages on that repository first—uploading the file alone only gives you a code view, not a hosted site.
-
-1. Turn on GitHub Pages
-Open your new Kuantan repository on GitHub (for example, cching07/kuantan-trip-2026).
-
-Click Settings in the top repo navigation bar.
-
-In the left sidebar, click Pages.
-
-Under Build and deployment → Source, choose Deploy from a branch.
-
-Select Branch: main and folder / (root), then click Save.
-
-2. Copy your live HTML link
-Wait 1–3 minutes and refresh the Settings → Pages page (or check the Actions tab until the deploy workflow shows a green check).
-
-Your live site URL will appear at the top of Pages and will look like:
-[https://cching07.github.io/](https://cching07.github.io/)<your-repo-name>/
-(for example, [https://cching07.github.io/kuantan-trip-2026/](https://cching07.github.io/kuantan-trip-2026/)).
-
-GitHub Pages serves index.html automatically at that root URL, so you can share that link directly or use Add to Home Screen on your phone.
-
-Other URLs if you ever need them
-Repo file page (source code): [https://github.com/cching07/](https://github.com/cching07/)<your-repo-name>/blob/main/index.html
-
-Raw file (not for viewing the web app): [https://raw.githubusercontent.com/cching07/](https://raw.githubusercontent.com/cching07/)<your-repo-name>/main/index.html (opens as plain code, not a rendered page).
-
-Troubleshooting
-404 after saving: Confirm index.html is at the repository root (not inside a subfolder) and wait a couple of minutes for the initial build to finish.
-
-Stale content after updating: Hard-refresh the page or wait ~1 minute for GitHub Pages to redeploy, and keep in mind your check-ins are stored locally in each device's localStorage.
-
-why it is like this ?
-
-Looking at your screenshot (image_4c423e.png), the header, hero banner, budget card, and checklist card did render, which means Tailwind CSS loaded—so the Next Stop card, Day filter pills, and Day 1–4 itinerary cards are missing because JavaScript hit a runtime error inside render() and stopped before finishing.
-
-Most Likely Cause (in your index.html)
-In the CHECKLIST array in index.html, item c2 has an unescaped single quote inside a single-quoted string:
-
-JavaScript
-{ id: 'c2', en: 'Top up Touch 'n Go / RFID (min RM 80)', zh: 'Touch 'n Go / RFID 充值（至少 RM 80）' }
-Because 'Touch 'n Go...' closes the string early, the browser throws a SyntaxError when parsing <script>, so render() never reaches #nextStopCard, #dayFilters, or #itineraryContainer—leaving an empty rounded box where the filter bar is.
-
-How to Fix It
-Open your index.html (on GitHub or locally) and find CHECKLIST (c2).
-
-Escape the apostrophe (or use double quotes around the string):
-
-JavaScript
-{ id: 'c2', en: "Top up Touch 'n Go / RFID (min RM 80)", zh: "Touch 'n Go / RFID 充值（至少 RM 80）" }
-Commit/save index.html, wait ~1 minute for GitHub Pages to redeploy, then hard-refresh (Ctrl+Shift+R / Cmd+Shift+R or clear site cache on mobile).
-
-Quick Double-Check If It Still Looks Blank
-Open DevTools → Console (or Safari Web Inspector) to confirm no other JS errors appear.
-
-If you edited the file in Google Drive, make sure you downloaded the raw index.html (not a Drive preview wrapper) before uploading to GitHub.
-
-redo my html in my drive. i need a similar but diff color combination .
-
-Redid index.html with a deep coastal teal + amber gold palette (replacing the previous purple/neon-pink sunset theme) and uploaded the updated file into your 2026 Kuantan Drive folder:
-
 index.html
 
-HTML icon
-index
- HTML 
-What Changed
-Color palette: Deep tide background (#071318), ocean slate cards (#0d222b), sea-teal accents (#14b8a6), and warm amber-gold chips (#f59e0b), with coastal gradients on Day 1–4 banners.
 
-Bug fix: Escaped the single quote in checklist item c2 (Touch 'n Go) so JavaScript parses cleanly and renders the Next Stop card, Day filter pills, and itinerary stops.
-
-Clean state key: Switched localStorage to kuantan_roadtrip_2026_v2 so your new theme doesn't inherit broken/stale state.
-
-Next Step for GitHub
-Drive uploads create a new file in the folder rather than overwriting the earlier one, so grab the new index.html above and upload/replace it in your GitHub repo root, then hard-refresh your GitHub Pages URL.
-
-i upload the new html . what is this mean the html not yet finish upload ?
-
-No, your upload is already finished. That message only means GitHub’s search engine is still scanning your new repository so it can appear in search results—which usually takes a few minutes for newly created or updated repos.
-
-Because you are currently on the Search page (repo:cching07/kuantan-trip-2026 language:HTML), it shows 0 files until that background indexing finishes.
-
-How to Confirm Your File Is Actually Uploaded
-Click the <> Code tab at the top of your repository page (or go directly to [https://github.com/cching07/kuantan-trip-2026](https://github.com/cching07/kuantan-trip-2026)).
-
-You should see index.html sitting right there in the file list.
-
-GitHub Pages does not wait for search indexing—once index.html is visible in the <> Code tab, your live site link ([https://cching07.github.io/kuantan-trip-2026/](https://cching07.github.io/kuantan-trip-2026/)) will update within about 1–2 minutes.
-
-https://cching07.github.io/kuantan-trip-2026/
-
-where can i get this link in my github ?
-
-In GitHub, [https://cching07.github.io/kuantan-trip-2026/](https://cching07.github.io/kuantan-trip-2026/) is not shown as a copyable link on the main <> Code file page—you find it inside Settings → Pages (and in a few secondary places once Pages is active):
-
-Settings → Pages (main place):
-
-Open cching07/kuantan-trip-2026 → Settings → Pages.
-
-After you save a branch source (e.g., main / / (root)) and the build finishes, a banner at the top says "Your site is live at..." with that URL.
-
-Deployments panel on the repo home (<> Code):
-
-On the right sidebar of the repository home page, look under Deployments (or click github-pages / active environment) to open the latest deployed URL.
-
-Actions tab:
-
-Open Actions → click the latest pages build and deployment workflow run → the deploy job lists the live Pages URL.
-
-If You Don't See It Yet
-Pages isn't enabled on this repo yet: Enabling Pages on bangkok-trip-2027 does not automatically turn it on for kuantan-trip-2026.
-
-Build still running / failed: Check Actions for a yellow dot (in progress) or red X (usually missing index.html at the root).
-
-Private repo on Free plan: GitHub Pages for project sites requires a Public repository on GitHub Free.
-
-redo unable to upload this and my google drive not csv file i think redo and replace in my drive
-
-That error in your screenshot (Upload failed; Column names must be unique and cannot be longer than 64 characters or include these characters: " < > { } |) happens when a CSV importer (like Google My Maps) misreads the header/quoting or hits an invalid/disallowed character in the file—for example, if a .csv in Google Drive was opened/saved as something else or had strict quote formatting.
-
-I regenerated a clean CSV (2026_Kuantan_mymaps_v2.csv) with:
-
-Unique, short ASCII column names (Name, Latitude, Longitude, Day, Date, Time, Category, Notes).
-
-Plain UTF-8 without BOM and minimal quoting (no quotes around headers, no < > { } | characters).
-
-It has been uploaded into your 2026 Kuantan folder in Google Drive:
-
-2026_Kuantan_mymaps_v2.csv
-
-CSV icon
-2026_Kuantan_mymaps_v2
- CSV 
-How to Import Cleanly
-Download 2026_Kuantan_mymaps_v2.csv from Drive to your computer (do not open and re-save it in Sheets/Excel first if it alters quoting).
-
-In your map importer, use Upload and select 2026_Kuantan_mymaps_v2.csv.
-
-Note: Drive's upload API creates a new file rather than overwriting an older CSV in place, so you can trash the older 2026_Kuantan_mymaps_v1 files in the 2026 Kuantan folder to keep it tidy.
-
-Do u able to look for the post in xhs and suggest me accordingly to fill in my trip to kuantan accordingly? The bably turtle release musim habis i can’t join
-
-I cannot browse inside XiaoHongShu (XHS) directly, so I looked at the spots highlighted in your screenshots along with current Kuantan and Cherating recommendations to fill in the gap left by the baby turtle release being out of season.
-
-Looking at your XHS feed, you already have the best parts of those posts covered (LiLLA Waterfall Retreat + Rainbow Waterfall from L.wen's post, and the Route 3 coastal drive from 小乔's post). The main things missing from your current itinerary are Kuantan 188 Tower, Kula Cakes & the café scene, local breakfast/snacks, and the Cherating Firefly Cruise.
-
-Best Replacements for the Turtle Release (Day 3: Sat, 2 Jan)
-Cherating Firefly River Cruise (evening): Even though baby turtle season is over, the firefly night boat tour from the same XHS post (棉花糖不忙) runs through late December and early January (tours run daily, ~1 hour, around RM 50/adult via Cherating Firefly Tours). Check weather conditions before driving up—it works best on a clear evening.
-
-Cherating Mangrove River Cruise (daytime): If you don't want to drive back to Kuantan in the dark after fireflies, the same river operators run 1.5-hour daytime mangrove cruises at 9:00 AM and 4:00 PM (~RM 50/adult) where you can spot estuary birds, crabs, and monitor lizards.
-
-XHS-Style Stops to Fill In Your Kuantan Gaps
-Here are the highest-value additions from your screenshots and current Kuantan food/café spots, mapped to where they fit naturally in your schedule:
-
-Trip Slot	What to Add (XHS & Local Favorites)	Why It Fits
-Day 2 Late Afternoon
-
-
-(1 Jan, after Imperium check-in)
-
-Kuantan 188 Tower & riverside night walk (featured in Jemise一包米's post)	Right across from Tanjung Lumpur—great right before your seafood dinner for sunset/night views over the Kuantan River.
-Day 2 / 3 Coffee & Dessert	Kula Cakes (mango cheesecake) or Micasa Café by the River	Easy indoor/covered stops if monsoon rain hits; both are top-rated Kuantan cafés near the town center/river.
-Day 3 Morning
-
-
-(2 Jan, before Route 3)
-
-Nasi Kerabu Mekla or Restoran Singrena (新丽茶餐室) for curry noodles & stuffed yong tau foo	Upgrades your Day 3 breakfast before heading up Route 3 toward Cherating.
-Day 3 Afternoon
-
-
-(2 Jan, if skipping fireflies)
-
-Pahang State Museum (air-conditioned) or East Coast Mall	Good rainy-day backup while heading back from Kemaman to Kuantan.
-Day 3 Local Snacks	Sata & Keropok Lekor (around Beserah/Kuantan) + Ikan Patin Masak Tempoyak	Adds Pahang's signature river fish dish and grilled fish-in-banana-leaf snack alongside your Tanjung Lumpur seafood.
-Suggested Updated Flow for Day 3 (2 Jan)
-09:00 — Breakfast at Nasi Kerabu Mekla or Restoran Singrena.
-
-10:30 — Teluk Cempedak boardwalk stroll + coffee (photos only—monsoon waves).
-
-12:00 — Drive Route 3 north to Cherating (skipping the turtle hatchery release; optional quick stop at the beach or 4:00 PM Mangrove Cruise if weather is clear).
-
-13:30 — Lunch in Kemaman: Hai Peng Kopitiam + Tong Juan Stuffed Crab.
-
-Late Afternoon / Evening — Choose one:
-
-Clear weather: Do the Cherating Firefly River Cruise after sunset (~1 hr, book ahead), then drive ~50 min back to Imperium Residence.
-
-Rainy weather: Head back to Kuantan early for Kula Cakes (mango cheesecake), Kuantan 188 Tower, and Keropok Lekor souvenir shopping + refuel for tomorrow's 12:00 departure to KLIA T2.
-
-Would you like me to update your index.html and 2026_Kuantan_mymaps_v2.csv in Google Drive with these new stops?
-
-Trip SlotWhat to Add (XHS & Local Favorites)Why It FitsDay 2 Late Afternoon(1 Jan, after Imperium check-in)Kuantan 188 Tower & riverside night walk (featured in Jemise一包米's post)Right across from Tanjung Lumpur—great right before your seafood dinner for sunset/night views over the Kuantan River.Day 2 / 3 Coffee & DessertKula Cakes (mango cheesecake) or Micasa Café by the RiverEasy indoor/covered stops if monsoon rain hits; both are top-rated Kuantan cafés near the town center/river.Day 3 Morning(2 Jan, before Route 3)Nasi Kerabu Mekla or Restoran Singrena (新丽茶餐室) for curry noodles & stuffed yong tau fooUpgrades your Day 3 breakfast before heading up Route 3 toward Cherating.Day 3 Afternoon(2 Jan, if skipping fireflies)Pahang State Museum (air-conditioned) or East Coast MallGood rainy-day backup while heading back from Kemaman to Kuantan.Day 3 Local SnacksSata & Keropok Lekor (around Beserah/Kuantan) + Ikan Patin Masak TempoyakAdds Pahang's signature river fish dish and grilled fish-in-banana-leaf snack alongside your Tanjung Lumpur seafood.
-
-
-
-i prefer these. suggest me accordingly. and fill in my trip plan
-
-
-Here is how your preferred XHS & local additions fit into your 31 Dec 2026 – 3 Jan 2027 Kuantan trip, along with verified hours and locations from Maps. Note that the baby turtle release is out of season and flood/monsoon warnings have been active on the east coast, so indoor/covered stops and timing checks are built in.
-
-Updated Day-by-Day Trip Plan (Filling In Your Picks)
-Day 1 (31 Dec, Thu) – Rawang → Sungai Lembing: Drive up via LPT E8, stop at Temerloh R&R, check in at LiLLA Waterfall Retreat, and walk Sungai Lembing town in the evening.
-
-Day 2 (1 Jan, Fri) – Rainbow Waterfall → Kuantan: Morning 4WD waterfall tour (weather permitting), check in at Imperium Residence, then add Kuantan 188 and a riverside walk before Tanjung Lumpur seafood dinner.
-
-Day 3 (2 Jan, Sat) – Kuantan & Route 3 / Snacks: Breakfast at Nasi Kerabu Mekla or Restoran Singrena (note: Singrena is closed Tuesdays; check holiday hours), quick Teluk Cempedak boardwalk photo stop (no swimming in monsoon waves), Kula Cakes or Micasa Café by the River for cake/coffee, Beserah keropok/satar snacks, and a rainy-day indoor option (East Coast Mall or Pekan museums).
-
-Day 4 (3 Jan, Sun) – Kuantan → KLIA T2: Depart Kuantan by 12:00 (earlier if rain/flooding slows LPT E8 or Karak) for AK6038 (18:50–19:45).
-
-
-2026_Kuantan_mymaps_v2
-Verified Spots to Slot In
-
-
-Kuantan 188
-4.4 stars rating4.4
-
-Tourist attraction📍 Tourist attraction
-Open
-· Closes 10:00 PM
-
-Kuantan 188 is the waterfront tower on Jalan Besar for evening views over the Kuantan River before dinner.
-
-Address: Jalan Besar, 25000 Kuantan, Pahang, Malaysia.
-
-Hours: Mon–Thu 10:00 AM–10:00 PM; Fri–Sun 10:00 AM–12:00 AM.
-
-
-
-Kula Cakes
-4.2 stars rating4.2
-
-· MYR20-MYR40
-Cake shop🍰 Cake shop
-Open
-· Closes 6:00 PM
-
-Kula Cakes is an easy town-center cake stop on Jalan Besar for an indoor dessert break.
-
-Address: 96, Jalan Besar, 25000 Kuantan, Pahang, Malaysia.
-
-Hours: Mon–Sun 10:00 AM–6:00 PM.
-
-
-
-Micasa Café by the River
-4.2 stars rating4.2
-
-· MYR20-MYR40
-Cafe☕ Cafe
-Open
-· Closes 10:00 PM
-
-Micasa Café by the River sits along the riverfront at Mega View Hotel for coffee and shelter from showers.
-
-Address: c/o Mega View Hotel, Lot 567, Jalan Besar, 25000 Kuantan, Pahang, Malaysia.
-
-Hours: Mon–Tue & Thu–Fri 12:00 PM–10:00 PM; Sat–Sun 11:00 AM–10:00 PM; Closed Wed.
-
-
-
-Nasi Kerabu Mekla
-4.3 stars rating4.3
-
-· MYR1-MYR20
-Malaysian restaurant📍 Malaysian restaurant
-Open
-· Closes 4:00 PM
-
-Nasi Kerabu Mekla fits a hearty Malay breakfast/lunch slot on Day 3 before heading coastal.
-
-Address: Jalan Permatang Badak Baru 1, 25150 Kuantan, Pahang, Malaysia.
-
-Hours: Mon–Wed & Fri–Sun 7:30 AM–4:00 PM; Closed Thu.
-
-
-
-Restoran Singrena
-4.2 stars rating4.2
-
-· MYR1-MYR20
-Cafe☕ Cafe
-Closed
-· Opens 7:30 AM Wed
-
-Restoran Singrena is an Alor Akar alternative for morning/early-afternoon noodles.
-
-Address: 2618-2620, Jalan Alor Akar, Taman Ruby, 25250 Kuantan, Pahang, Malaysia.
-
-Hours: Mon & Thu–Sun 7:30 AM–3:00 PM; Wed 7:30 AM–3:30 PM; Closed Tue.
-
-
-
-East Coast Mall
-4.3 stars rating4.3
-
-Shopping mall🛍️ Shopping mall
-Open
-· Closes 10:00 PM
-
-East Coast Mall is your most practical air-conditioned mall backup in Kuantan for shopping, food, and weather delays.
-
-Address: Jalan Putra Square 6, Putra Square, 25200 Kuantan, Pahang, Malaysia.
-
-Hours: Mon–Sun 10:00 AM–10:00 PM.
-
-
-
-Joe Mee Calong & Keropok Beserah
-3.9 stars rating3.9
-
-· MYR1-MYR20
-Noodle shop🍜 Noodle shop
-Open
-· Closes 6:30 PM
-
-Joe Mee Calong & Keropok Beserah is a Beserah stop for noodles and local keropok.
-
-Address: 2/1138, Kampung Alur Tuan Haji Berserah, 26100 Kuantan, Pahang, 25300, Malaysia.
-
-Hours: Mon–Thu & Sat–Sun 6:30 AM–6:30 PM; Closed Fri.
-
-
-
-Keropok Lekor Beserah
-Grocery store🛒 Grocery store
-Open
-· Closes 5:00 PM
-
-Keropok Lekor Beserah is a straightforward Beserah stop for fresh keropok lekor.
-
-Address: B-1, Kampung Pasir Garam, 26100 Kuantan, Pahang, Malaysia.
-
-Hours: Mon–Wed & Fri–Sun 10:00 AM–5:00 PM; Closed Thu.
-
-
-
-Satar & Otak-otak Abg Koboi
-4.7 stars rating4.7
-
-· MYR1-MYR20
-Hawker Stall📍 Hawker Stall
-Open
-· Closes 7:00 PM
-
-Satar & Otak-otak Abg Koboi sits on Jalan Kuantan–Kemaman for grilled satar and otak-otak along the coastal drive.
-
-Address: Jln Kuantan - Kemaman, Kampung Baharu, 26100 Kuantan, Pahang, Malaysia.
-
-Hours: Mon–Sat 9:00 AM–7:00 PM; Sun 9:00 AM–6:00 PM.
-
-
-
-Keropok Lekor Wanna
-4.4 stars rating4.4
-
-· MYR1-MYR20
-Malaysian restaurant📍 Malaysian restaurant
-Open
-· Closes 8:30 PM
-
-Keropok Lekor Wanna is another Jalan Kuantan–Kemaman option for snacking or souvenirs.
-
-Address: Jln Kuantan - Kemaman, Kampung Seberang Cik Let, 26100 Kuantan, Pahang, Malaysia.
-
-Hours: Mon–Sun 8:30 AM–8:30 PM.
-
-
-
-UMBUK CHERATING. (Kedai keropok kak lah)
-4.8 stars rating4.8
-
-Food court🍽️ Food court
-Closed
-· Opens 9:30 AM Wed
-
-UMBUK CHERATING. (Kedai keropok kak lah) is listed toward the Chendor/Kemaman border (note: its listing says it moved to the Chendor/Kemaman border, so verify exact hours before detouring).
-
-Address: Kami berpindah ke Chendor, sempadan kemaman, 25300 Kuantan, Pahang, Malaysia.
-
-Hours: Mon 9:30 AM–7:00 PM; Wed 9:30 AM–5:00 PM; Thu 9:30 AM–6:30 PM; Fri 11:00 AM–6:30 PM; Sat 10:00 AM–7:00 PM; Sun 11:00 AM–7:00 PM; Closed Tue.
-
-Note on museums: The museum results returned are in Pekan (Muzium Sultan Abu Bakar, Pejabat Perbadanan Muzium Negeri Pahang (Administrative Office of the Pahang State Museum, Muzium Masjid Sultan Abdullah and at the royal complex in Kuantan (Museum of Contemporary Art (MOCA), Sultan Haji Ahmad Shah Royal Museum Complex. Pekan is south of Kuantan rather than on your Kemaman route, so keep East Coast Mall as the main Day 3 rain backup unless you want a separate detour south.
-
-day 1 dinner and day 2 breakfast or lunch at where?
-
-Based on your notebook itinerary (source: 12), here is where your Day 1 dinner and Day 2 breakfast/lunch are planned:
-
-Day 1 Dinner (31 Dec 2026): Sungai Lembing Town — after checking in to LiLLA Waterfall Retreat (15:30) and walking the suspension bridge and Big Tree (17:00), the plan is Hakka dinner and Tau Fu Fah in town (est. RM 25/pax).
-
-Day 2 Breakfast (1 Jan 2027): On the Rainbow Waterfall 4WD Tour — the tour starts at 06:00 (best rainbow 09:00–10:00), and earlier in our plan the guide provides simple instant noodles and hot drinks at the waterfall.
-
-Day 2 Lunch (1 Jan 2027): You don't have a specific restaurant locked in yet between returning from the waterfall (around 12:30–13:00) and checking in at Imperium Residence Kuantan (14:30). Good practical options are a quick lunch back in Sungai Lembing Town before driving down, or picking up food in Kuantan on the way to check-in (e.g., Kula Cakes / Micasa Café by the River for a light bite, or Restoran Singrena / Nasi Kerabu Mekla before they close).   
-2026_Kuantan_mymaps_v2
-
-(If you want a sit-down Day 1 dinner or Day 2 lunch spot in Sungai Lembing, let me know and I can pull specific open restaurants and hours.)
-
-look for the xhs and suggest me accordinly. and fill in any miss out plan for my breakfast, lunch / dinner. then fit into my plan in html and csv for mymaps
-
-my html need include the operation hours for the location i wish to visit.
-
-Your updated Kuantan & Sungai Lembing itinerary files are ready, with all missing breakfast, lunch, and dinner slots filled in and verified operation hours included for every stop:   
-2026_Kuantan_mymaps_v2
-
-Google My Maps CSV: 2026_Kuantan_mymaps_v3.csv (clean UTF-8, short ASCII headers, Hours column added, no special characters that trigger import errors)
-
-CSV icon
-2026_Kuantan_mymaps_v3
-A	B	C	D	E	F	G	H	I
-1	Name	Latitude	Longitude	Day	Date	Time	Category	Hours	Notes
-2	Rawang Departure	3.3213	101.5767	Day 1	2026-12-31	11:00	Start	24 hours	Depart Rawang via LPT E8. Drive ~3.5-4h to Sungai Lembing. Est RM 90 fuel+toll.
-3	Temerloh R&R Lunch	3.4578	102.4167	Day 1	2026-12-31	13:00	Food	24 hours	Day 1 Lunch and refuel stop on LPT E8. Est RM 20/pax.
-4	LiLLA Waterfall Retreat	3.9189	103.0308	Day 1	2026-12-31	15:30	Stay	Check-in 15:00	189 Jalan Jeram Akar, Sungai Lembing. Confirm 4WD pickup time for Rainbow Waterfall.
-5	Sungai Lembing Town	3.9163	103.0282	Day 1	2026-12-31	17:00	Sightseeing	Open daily	Suspension bridge and Big Tree walk.
-6	Hakka Family Restaurant	3.9165	103.0285	Day 1	2026-12-31	18:30	Food	Mon-Sun 12:00-22:00	Day 1 Dinner: Hakka home-cooked dishes in Sungai Lembing. Est RM 25/pax.
-7	JiaChuanSerPu Tau Fu Fah	3.9168	103.0278	Day 1	2026-12-31	19:30	Dessert	Mon-Sun 07:30-19:30	Sungai Lembing famous Tau Fu Fah & coconut biscuit.
-8	Rainbow Waterfall 4WD Tour	3.9136	103.0279	Day 2	2027-01-01	6:00	Activity	Tour 06:00-12:30	Day 2 Breakfast: instant noodles + hot drinks included at waterfall. Guided 4WD + 1km trek. Est RM 60-80/pax.
-9	Sungai Lembing Food Industries	3.9171	103.0281	Day 2	2027-01-01	12:45	Food	Mon-Sun 06:00-21:30	Day 2 Lunch option before driving to Kuantan (or grab noodles in Kuantan).
-10	Imperium Residence Kuantan	3.7885	103.3372	Day 2	2027-01-01	14:30	Stay	24 hours	16F Seaview Studio Airbnb (1-3 Jan 2027, free parking). ~50 min from Lembing.
-11	Kula Cakes	3.808	103.3298	Day 2	2027-01-01	15:45	Cafe	Mon-Sun 10:00-18:00	Afternoon dessert: mango cheesecake (indoor/rain-friendly).
-12	Kuantan 188	3.8075	103.3291	Day 2	2027-01-01	17:00	Sightseeing	Mon-Thu 10:00-22:00; Fri-Sun 10:00-00:00	Waterfront tower and riverside walk before dinner.
-13	Restoran Ana Ikan Bakar Petai	3.7876	103.3446	Day 2	2027-01-01	18:00	Food	Mon-Sun 16:00-23:30	Day 2 Dinner: Tanjung Lumpur Ikan Bakar & seafood. Arrive before 18:00. Est RM 60-100/pax.
-14	Nasi Kerabu Mekla	3.792	103.285	Day 3	2027-01-02	8:30	Food	Mon-Wed & Fri-Sun 07:30-16:00; Closed Thu	Day 3 Breakfast option 1: Nasi Kerabu.
-15	Restoran Singrena	3.822	103.344	Day 3	2027-01-02	8:30	Food	Mon & Thu-Sun 07:30-15:00; Wed 07:30-15:30; Closed Tue	Day 3 Breakfast option 2: curry noodles & stuffed yong tau foo.
-16	Teluk Cempedak Beach	3.8126	103.3728	Day 3	2027-01-02	9:45	Sightseeing	Open daily	Boardwalk walk and coffee. Monsoon waves: photos only. Est RM 15/pax.
-17	Satar & Otak-otak Abg Koboi	3.865	103.368	Day 3	2027-01-02	11:15	Snack	Mon-Sat 09:00-19:00; Sun 09:00-18:00	Route 3 coastal snack: grilled satar & otak-otak.
-18	Cherating Beach FT3	4.1287	103.3941	Day 3	2027-01-02	12:00	Route 3	Open daily	Scenic coastal drive. Note: baby turtle release is out of season.
-19	Kedai kopi Hai Peng	4.2317	103.4274	Day 3	2027-01-02	13:30	Food	Mon-Thu & Sat-Sun 07:00-16:00; Closed Fri	Day 3 Lunch / Coffee in Kemaman.
-20	Tong Juan Restaurant	4.2312	103.427	Day 3	2027-01-02	14:15	Food	Mon-Thu & Sat-Sun 11:30-20:30; Closed Fri	Day 3 Lunch: famous Kemaman Stuffed Crab. Est RM 35/pax.
-21	Micasa Cafe by the River	3.8065	103.3282	Day 3	2027-01-02	16:30	Cafe	Sat-Sun 11:00-22:00; Mon-Tue & Thu-Fri 12:00-22:00; Closed Wed	Riverside coffee break (indoor/rain-friendly).
-22	East Coast Mall	3.8172	103.3266	Day 3	2027-01-02	18:00	Shopping	Mon-Sun 10:00-22:00	Rainy-day backup, souvenirs & dinner. Full tank tonight. Est RM 50/pax.
-23	KLIA Terminal 2 AK6038	2.7438	101.6865	Day 4	2027-01-03	16:00	Flight	Flight 18:50-19:45	Leave Kuantan by 12:00 (earlier if rain/flood). Drive ~3.5-4h via LPT E8.
-Interactive HTML (for GitHub Pages): index.html (mobile-friendly Day 1–4 tabs with operation hours, XHS picks, and monsoon/flood reminders)
-
-HTML icon
-index
- HTML 
-Missing Meal Slots Filled In (with Verified Hours)
-
-
-Hakka Family Restaurant
-4.7 stars rating4.7
-
-· MYR20-MYR40
-Hakka restaurant📍 Hakka restaurant
-Open
-· Closes 10:00 PM
-
-For Day 1 dinner (31 Dec) in Sungai Lembing, Hakka Family Restaurant covers your Hakka meal slot right after your town walk.
-
-Hours: Mon–Sun 12:00 PM – 10:00 PM.
-
-Address: Sungai Lembing, 26200 Sungai Lembing, Pahang, Malaysia.
-
-
-
-JiaChuanSerPu sg lembing taufufa, coconut biscuit
-4.4 stars rating4.4
-
-· MYR1-MYR20
-Restaurant🍽️ Restaurant
-Open
-· Closes 7:30 PM
-
-Follow dinner with dessert at JiaChuanSerPu sg lembing taufufa, coconut biscuit (arrive before closing at 7:30 PM).
-
-Hours: Mon–Sun 7:30 AM – 7:30 PM.
-
-Address: 376, Lor Pahat, Kampung Kolong Pahat, 26200 Sungai Lembing, Pahang, Malaysia.
-
-
-
-Sungai Lembing Food Industries
-3.9 stars rating3.9
-
-· MYR1-MYR20
-Noodle shop🍜 Noodle shop
-Open
-· Closes 9:30 PM
-
-For Day 2 (1 Jan), breakfast is instant noodles and hot drinks during the Rainbow Waterfall 4WD tour (06:00 start). For Day 2 lunch before driving to Kuantan, Sungai Lembing Food Industries is an easy all-day stop.
-
-Hours: Mon–Sun 6:00 AM – 9:30 PM.
-
-Address: 377, Jalan Sungai Lembing, Sungai Lembing, 26200 Sungai Lembing, Pahang, Malaysia.
-
-
-
-Restoran Ana Ikan Bakar Petai
-3.7 stars rating3.7
-
-· MYR20-MYR60
-Ikan bakar restaurant📍 Ikan bakar restaurant
-Closed
-· Opens 4:00 PM
-
-For Day 2 dinner (1 Jan), Restoran Ana Ikan Bakar Petai is your Tanjung Lumpur seafood and ikan bakar stop (arrive before 6:00 PM as planned).   
-2026_Kuantan_mymaps_v2
-
-Hours: Mon–Sun 4:00 PM – 11:30 PM.
-
-Address: Jalan Tanjung Lumpur, Perkampungan Tanjung Lumpur, 26060 Kuantan, Pahang, Malaysia.
-
-
-
-Kedai kopi Hai Peng
-4.1 stars rating4.1
-
-· MYR1-MYR20
-Coffee shop☕ Coffee shop
-Open
-· Closes 4:00 PM
-
-For Day 3 (2 Jan), after your Kuantan breakfast (Nasi Kerabu Mekla or Restoran Singrena) and coastal snacks, stop at Kedai kopi Hai Peng in Kemaman for coffee and toast.
-
-Hours: Mon–Thu & Sat–Sun 7:00 AM – 4:00 PM; Closed Fri.
-
-Address: K-3753, Jalan Sulaimani, Kampung Gong Pauh, 24000 Chukai, Terengganu, Malaysia.
-
-
-
-Tong Juan Restaurant
-3.8 stars rating3.8
-
-· MYR40-MYR60
-Chinese restaurant📍 Chinese restaurant
-Open
-· Closes 8:30 PM
-
-Pair Hai Peng with Tong Juan Restaurant for your Day 3 Kemaman stuffed crab lunch.
-
-Hours: Mon–Thu & Sat–Sun 11:30 AM – 8:30 PM; Closed Fri.
-
-Address: K-117, Jalan Sulaimani, Kampung Dusun Nyior, 24000 Kemaman, Terengganu, Malaysia.
-
-Quick Upload Steps
-GitHub Pages: Replace index.html in your cching07/kuantan-trip-2026 repository root and wait 1–2 minutes for Settings → Pages to update [https://cching07.github.io/kuantan-trip-2026/](https://cching07.github.io/kuantan-trip-2026/).
-
-Google My Maps: Download 2026_Kuantan_mymaps_v3.csv and upload it directly in My Maps without re-saving it in Excel/Sheets.
-
-do u upload to my google drive 2026 kuantan trop file ?
-
-Yes—I just uploaded both updated files into your 2026 Kuantan folder in Google Drive (as new uploads alongside your earlier v1/v2 files, since Drive uploads create new entries rather than overwriting older ones in place):   
-2026_Kuantan_mymaps_v2
-
-2026_Kuantan_mymaps_v3.csv
-
-CSV icon
-2026_Kuantan_mymaps_v3
- CSV 
-index.html
-
-HTML icon
-index
- HTML 
-Quick Cleanup Tip
-Open the 2026 Kuantan folder if you want to trash the older 2026_Kuantan_mymaps_v1.csv and 2026_Kuantan_mymaps_v2.csv files so only v3 and index.html remain.   
-2026_Kuantan_mymaps_v2
-
-For GitHub Pages, download index.html from Drive and replace index.html in your cching07/kuantan-trip-2026 repository root.
-
-please refer to this web app and design accordingly to my new plan. and improve more 10000x times than this i need a web app easy to use and with IOS phone user
-
-I rebuilt your web app as an iOS-first PWA (index.html) based on your previous template (index_7.html) and updated with your full 4D3N plan, verified operation hours, XHS picks, and monsoon/turtle-season adjustments.
-
-HTML icon
-index
- HTML 
-What Was Upgraded for iOS & Your New Plan
-iOS Native Feel: Safe-area padding (env(safe-area-inset-top/bottom)), frosted glass header and bottom tab bar (Trip, Food, Budget, List), haptic-style active states, toast feedback, and apple-mobile-web-app-capable support for Share → Add to Home Screen.
-
-Complete 19-Stop Itinerary + Operation Hours: Every stop shows hours right on the card, with expanded notes, Google Maps links, Waze navigation links, and your Airbnb link.
-
-Dedicated Food & XHS Tab: Quick access to all breakfast, lunch, dinner, café, and snack stops (including Hakka Family Restaurant, JiaChuanSerPu, Sungai Lembing Food Industries, Kula Cakes, Kuantan 188, Restoran Ana Ikan Bakar Petai, Nasi Kerabu Mekla / Restoran Singrena, Satar & Otak-otak Abg Koboi, Kedai kopi Hai Peng, Tong Juan Restaurant, and Micasa Café by the River).
-
-Interactive Budget & Live Expense Tracker: Keeps your per-pax MYR estimates and lets you log real-time spending locally in localStorage.
-
-SOS & Rain Plan Bottom Sheets: One-tap access to Malaysia emergency/flood/road portals (999, PublicInfoBanjir, JKR Bencana), the 12:00 AK6038 cutoff reminder, and indoor rainy-day backups.
-
-Quick Upload Note
-Replace index.html in your cching07/kuantan-trip-2026 GitHub repository root (and optionally in your 2026 Kuantan Drive folder), then open [https://cching07.github.io/kuantan-trip-2026/](https://cching07.github.io/kuantan-trip-2026/) in Safari and tap Share → Add to Home Screen.
-
-do u upload in my drive?
-
-I hadn't uploaded the latest iOS PWA index.html to your Drive yet—I've uploaded it into your 2026 Kuantan folder now:
-
-index.html (40 KB, latest iOS PWA with 19 stops, operation hours, Food/XHS tab, budget tracker, and SOS/Rain sheets)
-
-HTML icon
-index
- HTML 
-Current Files in Your 2026 Kuantan Folder
-HTML (index.html): You now have multiple versions sitting in the folder (the new upload above, plus earlier index.html files from earlier turns/Dec 26). Drive keeps them side by side rather than overwriting in place.
-
-CSV: 2026_Kuantan_mymaps_v3.csv is already in the folder (alongside older v1 and v2 copies).
-
-Quick Cleanup & GitHub Sync
-Open 2026 Kuantan in Drive and trash the older index.html, 2026_Kuantan_mymaps_v1.csv, and 2026_Kuantan_mymaps_v2.csv files so you don't pick the wrong one.
-
-Download the newest index.html above and replace index.html in cching07/kuantan-trip-2026 on GitHub so [https://cching07.github.io/kuantan-trip-2026/](https://cching07.github.io/kuantan-trip-2026/) reflects the iOS PWA.
-
-redo this part the car moving bit then it restart at starting point. and redesign it no need mention the turtle release any feature like click it then i knwo the status of flood ? any road affect by flood etc ?
-
-Updated index.html with the redesigned hero card, no turtle release mention, a progress-synced car marker (no loop/restart jump), and an interactive Flood & Road Status sheet.
-
-HTML icon
-index
- HTML 
-What Changed
-Car Tracker (No Restart Loop): Removed the infinite CSS driveRoad loop and replaced it with a route-waypoint tracker (Rawang → Lembing → Kuantan → Kemaman → KLIA T2) where 🚗 advances smoothly with your 0 / 19 check-in progress.
-
-Redesigned Hero & Removed Turtle Copy: Dropped the Turtle Release: Off-Season badge and Day 3 turtle note, and fixed the total stop counter to 0 / 19.
-
-Interactive Flood & Road Status Sheet: Tapping 🌊 Flood & Road Status, the 🌊 Flood header button, or the weather alert banner opens a bottom sheet with route-level status and direct links to PublicInfoBanjir and JKR Bencana.
-
-Latest Flood & Road Snapshot (29 Dec 2026)
-KL–Karak & LPT E8 Main: No main carriageway closures reported in recent updates, though monsoon conditions can change quickly.
-
-Bukit Kuin – Sungai Lembing: Keep on watch for rising water/logistics disruptions and confirm 4WD/trail safety with your host before heading up.
-
-Kuantan / Cherating Corridor: ECRL Cherating Station was temporarily shut due to flooded access; stay on main roads and check local drainage.
-
-Kemaman Inland Roads: Closures/restrictions have been reported on inland stretches such as T133, T08 (old Teladas bridge), and FT249—avoid secondary detours.
-
-fix it
-
-Fixed the broken layout in index.html (the screenshot showed Tailwind CSS not applying cleanly to the cards/buttons/tracker and an unstyled/overflowing top section).
-
-HTML icon
-index
- HTML 
-What Was Fixed
-Explicit Dark Styling & Overflow Guard: Added overflow-x: hidden and explicit #071318 / #0d222b surface rules so the header, pills, alert banner, and cards stay properly styled even if CDN CSS lags.
-
-Waypoint Alignment: Switched the Rawang → Lembing → Kuantan → Kemaman → KLIA T2 labels to a 5-column grid so they align cleanly above the dashed road and 🚗 marker.
-
-Intact Interactive Controls: Kept the Flood & Road Status sheet, 0 / 19 check-in car tracker, Day 1–4 itinerary cards, Food tab, Budget/Expense tracker, and Checklist intact.
-
-
-
-
-
-
-
-Gemini is AI and can make mistakes.
-
-Processed and analyzed in code
 <!DOCTYPE html>
 <html lang="zh-CN" class="dark">
 <head>
@@ -796,7 +70,6 @@ Processed and analyzed in code
   </style>
 </head>
 <body class="min-h-screen bg-[#071318] text-slate-100 selection:bg-seaTeal selection:text-slate-950">
-
   <!-- iOS Sticky Header -->
   <header class="sticky top-0 z-40 glass border-b border-teal-500/20 no-print" style="padding-top: var(--sat);">
     <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
@@ -820,9 +93,7 @@ Processed and analyzed in code
       </div>
     </div>
   </header>
-
   <main class="max-w-2xl mx-auto px-4 pt-4 space-y-4">
-
     <!-- Redesigned Hero Banner -->
     <section class="relative overflow-hidden rounded-3xl p-5 bg-gradient-to-br from-[#082630] via-[#0d4d5e] to-[#0f766e] border border-teal-300/25 shadow-2xl">
       <div class="flex items-center justify-between gap-2 mb-2">
@@ -833,14 +104,12 @@ Processed and analyzed in code
           0 / 19
         </span>
       </div>
-
       <h1 class="text-2xl font-extrabold tracking-tight text-white" data-i18n="heroTitle">
         关丹跨年自驾之旅
       </h1>
       <p class="text-xs text-teal-100/95 mt-1 leading-relaxed" data-i18n="heroSub">
         2026.12.31 – 2027.01.03 · 完整三餐、小红书精选与营业时间
       </p>
-
       <div class="mt-3 flex flex-wrap gap-1.5 text-[11px]">
         <button onclick="openSheet('flood')" class="px-2.5 py-1 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/35 border border-cyan-300/45 text-cyan-100 font-semibold transition active:scale-95">
           🌊 Flood &amp; Road Status ▸
@@ -848,7 +117,6 @@ Processed and analyzed in code
         <span class="px-2.5 py-1 rounded-lg bg-black/30 text-white/95 border border-white/10">🌧️ Monsoon Safe Mode</span>
         <span class="px-2.5 py-1 rounded-lg bg-black/30 text-white/95 border border-white/10">✈️ 3 Jan AK6038 · 18:50</span>
       </div>
-
       <!-- Progress-synced Road Tracker (no loop/restart jump) -->
       <div class="mt-4">
         <div class="grid grid-cols-5 text-[10px] text-teal-100/85 font-medium mb-1.5">
@@ -863,12 +131,10 @@ Processed and analyzed in code
           <div id="carMarker" class="absolute bottom-0.5 text-lg transition-all duration-500 ease-out select-none" style="left: 0%;" aria-hidden="true">🚗</div>
         </div>
       </div>
-
       <div class="w-full h-1.5 bg-black/35 rounded-full overflow-hidden mt-1">
         <div id="progressBar" class="h-full bg-gradient-to-r from-amber-400 to-teal-300 transition-all duration-300" style="width: 0%"></div>
       </div>
     </section>
-
     <!-- Monsoon Alert Banner -->
     <button onclick="openSheet('flood')" class="w-full text-left rounded-2xl p-3.5 bg-amber-500/15 hover:bg-amber-500/20 border border-amber-400/35 flex items-start justify-between gap-3 transition active:scale-[0.99]">
       <div class="text-xs text-amber-100 leading-relaxed">
@@ -879,14 +145,12 @@ Processed and analyzed in code
         状态
       </span>
     </button>
-
     <!-- TAB 1: TRIP -->
     <div id="tab-trip" class="space-y-4">
       <section id="nextStopCard" class="rounded-2xl p-4 bg-[#0d222b] border border-teal-400/50 shadow-lg"></section>
       <nav class="flex gap-2 overflow-x-auto no-scrollbar pb-1 no-print" id="dayFilters"></nav>
       <section id="itineraryContainer" class="space-y-5"></section>
     </div>
-
     <!-- TAB 2: FOOD & XHS -->
     <div id="tab-food" class="space-y-3 hidden">
       <div class="flex items-center justify-between">
@@ -895,7 +159,6 @@ Processed and analyzed in code
       </div>
       <div id="foodContainer" class="space-y-2.5"></div>
     </div>
-
     <!-- TAB 3: BUDGET -->
     <div id="tab-budget" class="space-y-4 hidden">
       <section class="rounded-3xl p-5 bg-[#0d222b] border border-teal-500/20 space-y-4 print-card">
@@ -926,7 +189,6 @@ Processed and analyzed in code
           <span class="text-lg font-extrabold text-amber-300">RM 710 – 1,115</span>
         </div>
       </section>
-
       <section class="rounded-3xl p-5 bg-[#0d222b] border border-teal-500/20 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-bold text-white" data-i18n="expenseTitle">随手记账 (MYR)</h3>
@@ -940,7 +202,6 @@ Processed and analyzed in code
         <div id="expenseList" class="space-y-1.5"></div>
       </section>
     </div>
-
     <!-- TAB 4: CHECKLIST -->
     <div id="tab-checklist" class="space-y-3 hidden">
       <section class="rounded-3xl p-5 bg-[#0d222b] border border-teal-500/20 space-y-3 print-card">
@@ -951,9 +212,7 @@ Processed and analyzed in code
         <div id="checklistContainer" class="space-y-2"></div>
       </section>
     </div>
-
   </main>
-
   <!-- iOS Bottom Tab Bar -->
   <nav class="fixed bottom-0 inset-x-0 z-40 glass border-t border-white/10 no-print" style="padding-bottom: var(--sab);">
     <div class="max-w-2xl mx-auto grid grid-cols-4 text-[11px] font-semibold">
@@ -971,7 +230,6 @@ Processed and analyzed in code
       </button>
     </div>
   </nav>
-
   <!-- iOS Bottom Sheet Modal -->
   <div id="sheetBackdrop" onclick="closeSheet()" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-end justify-center">
     <div onclick="event.stopPropagation()" class="w-full max-w-2xl rounded-t-3xl bg-[#0d222b] border-t border-white/15 p-5 space-y-3" style="padding-bottom: calc(24px + var(--sab));">
@@ -980,13 +238,10 @@ Processed and analyzed in code
       <button onclick="closeSheet()" class="w-full py-2.5 rounded-xl bg-white/15 text-white font-bold text-xs">Close / 关闭</button>
     </div>
   </div>
-
   <!-- Toast -->
   <div id="toast" class="toast px-4 py-2 rounded-full bg-teal-400 text-slate-950 font-bold text-xs shadow-xl"></div>
-
   <script>
     const STORAGE_KEY = 'kuantan_roadtrip_2026_v4_ios';
-
     const I18N = {
       en: {
         navTitle: 'KUANTAN · FT3 · 2026',
@@ -1055,14 +310,12 @@ Processed and analyzed in code
         airbnbLink: 'Airbnb 房源'
       }
     };
-
     const DAYS = [
       { id: 1, labelEn: 'Day 1', labelZh: '第1天', date: '31 Dec 2026 (Thu)', titleEn: 'Rawang → Sungai Lembing', titleZh: '万挠出发 → 双溪林明', gradient: 'from-emerald-900 via-teal-900 to-cyan-900', icon: '🏡' },
       { id: 2, labelEn: 'Day 2', labelZh: '第2天', date: '1 Jan 2027 (Fri)', titleEn: 'Rainbow Waterfall → Kuantan 188', titleZh: '彩虹瀑布 → 关丹 188 与海鲜', gradient: 'from-sky-900 via-cyan-900 to-teal-900', icon: '🌈' },
       { id: 3, labelEn: 'Day 3', labelZh: '第3天', date: '2 Jan 2027 (Sat)', titleEn: 'Route 3 Coastal Drive → Kemaman', titleZh: '3号公路海岸自驾 → 甘马挽', gradient: 'from-amber-900 via-orange-950 to-rose-950', icon: '🦀' },
       { id: 4, labelEn: 'Day 4', labelZh: '第4天', date: '3 Jan 2027 (Sun)', titleEn: 'Kuantan → KLIA T2 (AK6038)', titleZh: '关丹返程 → KLIA T2 搭机', gradient: 'from-slate-900 via-teal-950 to-cyan-950', icon: '✈️' }
     ];
-
     const STOPS = [
       { id: 's1', day: 1, time: '11:00', emoji: '🚗', tag: 'Start', cash: 'RM 90', hours: '24h Highway', titleEn: 'Depart Rawang → LPT E8', titleZh: '万挠出发上 E8 大道', notesEn: 'Holiday traffic expected. Check ANIH / LPT alerts.', notesZh: '跨年前夕车流多，建议预留缓冲。', query: 'Rawang Selangor Malaysia' },
       { id: 's2', day: 1, time: '13:00', emoji: '🍜', tag: 'Lunch', cash: 'RM 20/pax', hours: '24h', titleEn: 'Temerloh R&R (Day 1 Lunch)', titleZh: '淡马鲁休息站（Day 1 午餐）', notesEn: 'Lunch, restroom & refuel before exiting for Sungai Lembing.', notesZh: '简餐、休息与加油。', query: 'R&R Temerloh Pahang' },
@@ -1084,7 +337,6 @@ Processed and analyzed in code
       { id: 's18', day: 3, time: '18:00', emoji: '🛍️', tag: 'Backup', cash: 'RM 50/pax', hours: 'Mon–Sun 10:00–22:00', titleEn: 'East Coast Mall & Refuel', titleZh: 'East Coast Mall 购物与加油', notesEn: 'Rainy-day backup, keropok lekor & full tank tonight.', notesZh: '雨天备选、买鱼饼手信并加满油。', query: 'East Coast Mall Kuantan' },
       { id: 's19', day: 4, time: '12:00', emoji: '✈️', tag: 'Flight', cash: 'RM 40–125', hours: 'AK6038 · 18:50–19:45', titleEn: 'Depart Kuantan → KLIA T2 (AK6038)', titleZh: '准时出发往 KLIA T2 搭机', notesEn: 'Hard cutoff 12:00 (earlier if heavy rain).', notesZh: '最迟 12:00 出发，遇雨提早。', query: 'Kuala Lumpur International Airport Terminal 2' }
     ];
-
     const CHECKLIST = [
       { id: 'c1', en: 'Check PublicInfoBanjir & JKR Bencana before driving', zh: '出发前查 PublicInfoBanjir 与 JKR Bencana 路况' },
       { id: 'c2', en: "Top up Touch 'n Go / RFID (min RM 80)", zh: "Touch 'n Go / RFID 充值（至少 RM 80）" },
@@ -1093,7 +345,6 @@ Processed and analyzed in code
       { id: 'c5', en: 'Verify Singrena (Tue off) & Hai Peng (Fri off)', zh: '核对营业日（新丽周二休、海滨周五休）' },
       { id: 'c6', en: 'Online check-in for AK6038 (18:50)', zh: '提前完成亚航 AK6038 线上值机' }
     ];
-
     let state = {
       lang: 'zh',
       activeTab: 'trip',
@@ -1103,18 +354,15 @@ Processed and analyzed in code
       expandedStops: {},
       expenses: []
     };
-
     function loadState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) state = { ...state, ...JSON.parse(saved) };
       } catch (e) {}
     }
-
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
-
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
@@ -1122,27 +370,23 @@ Processed and analyzed in code
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
     }
-
     function toggleLang() {
       state.lang = state.lang === 'zh' ? 'en' : 'zh';
       saveState();
       render();
       showToast(state.lang === 'zh' ? '已切换中文' : 'Switched to English');
     }
-
     function switchTab(tab) {
       state.activeTab = tab;
       saveState();
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
     function setDayFilter(day) {
       state.activeDay = day;
       saveState();
       render();
     }
-
     function toggleStop(id, e) {
       if (e) e.stopPropagation();
       state.checkedStops[id] = !state.checkedStops[id];
@@ -1150,19 +394,16 @@ Processed and analyzed in code
       render();
       showToast(state.checkedStops[id] ? (state.lang === 'zh' ? '已打卡 ✓' : 'Checked in ✓') : (state.lang === 'zh' ? '已取消打卡' : 'Unchecked'));
     }
-
     function toggleExpand(id) {
       state.expandedStops[id] = !state.expandedStops[id];
       saveState();
       render();
     }
-
     function toggleTask(id) {
       state.checkedTasks[id] = !state.checkedTasks[id];
       saveState();
       render();
     }
-
     function addExpense() {
       const labelEl = document.getElementById('expLabel');
       const amtEl = document.getElementById('expAmount');
@@ -1176,13 +417,11 @@ Processed and analyzed in code
       render();
       showToast('Saved RM ' + amount.toFixed(2));
     }
-
     function removeExpense(id) {
       state.expenses = state.expenses.filter(x => x.id !== id);
       saveState();
       render();
     }
-
     function resetAll() {
       const msg = state.lang === 'zh' ? '确定要重置所有打卡与清单进度吗？' : 'Reset all check-ins and checklist items?';
       if (confirm(msg)) {
@@ -1192,7 +431,6 @@ Processed and analyzed in code
         render();
       }
     }
-
     function openSheet(mode) {
       const el = document.getElementById('sheetContent');
       if (mode === 'flood') {
@@ -1226,21 +464,17 @@ Processed and analyzed in code
       }
       document.getElementById('sheetBackdrop').classList.remove('hidden');
     }
-
     function closeSheet() {
       document.getElementById('sheetBackdrop').classList.add('hidden');
     }
-
     function mapsUrl(q) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q); }
     function wazeUrl(q) { return 'https://waze.com/ul?q=' + encodeURIComponent(q) + '&navigate=yes'; }
-
     function render() {
       const t = I18N[state.lang];
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (t[key]) el.textContent = t[key];
       });
-
       ['trip', 'food', 'budget', 'checklist'].forEach(tab => {
         document.getElementById('tab-' + tab).classList.toggle('hidden', state.activeTab !== tab);
       });
@@ -1249,7 +483,6 @@ Processed and analyzed in code
         btn.classList.toggle('text-teal-300', active);
         btn.classList.toggle('text-slate-400', !active);
       });
-
       const total = STOPS.length;
       const doneCount = STOPS.filter(s => state.checkedStops[s.id]).length;
       const pct = (doneCount / total) * 100;
@@ -1257,7 +490,6 @@ Processed and analyzed in code
       document.getElementById('progressBar').style.width = `${pct}%`;
       const car = document.getElementById('carMarker');
       if (car) car.style.left = `calc(${Math.min(pct, 93)}% - 6px)`;
-
       const nextStop = STOPS.find(s => !state.checkedStops[s.id]);
       const nextCard = document.getElementById('nextStopCard');
       if (nextStop) {
@@ -1281,14 +513,12 @@ Processed and analyzed in code
       } else {
         nextCard.innerHTML = `<div class="text-center py-2"><div class="text-base font-extrabold text-amber-300">${t.allDoneTitle}</div><p class="text-xs text-slate-300 mt-1">${t.allDoneSub}</p></div>`;
       }
-
       const filtersEl = document.getElementById('dayFilters');
       const pills = [{ id: 'all', label: t.allDays }, ...DAYS.map(d => ({ id: d.id, label: state.lang === 'zh' ? d.labelZh : d.labelEn }))];
       filtersEl.innerHTML = pills.map(p => {
         const active = String(state.activeDay) === String(p.id);
         return `<button onclick="setDayFilter('${p.id}')" class="px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border ${active ? 'bg-teal-400 text-slate-950 border-teal-400' : 'bg-[#0d222b] text-slate-300 border-white/15'}">${p.label}</button>`;
       }).join('');
-
       const container = document.getElementById('itineraryContainer');
       const visibleDays = state.activeDay === 'all' ? DAYS : DAYS.filter(d => String(d.id) === String(state.activeDay));
       container.innerHTML = visibleDays.map(day => {
@@ -1339,7 +569,6 @@ Processed and analyzed in code
           </div>
         `;
       }).join('');
-
       const foodStops = STOPS.filter(s => ['Lunch', 'Dinner', 'Breakfast', 'Dessert', 'XHS Café', 'XHS Snack'].includes(s.tag));
       document.getElementById('foodContainer').innerHTML = foodStops.map(s => `
         <div class="rounded-2xl p-3.5 bg-[#0d222b] border border-white/10 flex items-center justify-between gap-3">
@@ -1351,7 +580,6 @@ Processed and analyzed in code
           <a href="${mapsUrl(s.query)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-teal-400/20 text-teal-200 border border-teal-400/40 text-xs font-semibold shrink-0">📍 ${t.goMaps}</a>
         </div>
       `).join('');
-
       const expTotal = state.expenses.reduce((sum, x) => sum + x.amount, 0);
       document.getElementById('expenseTotal').textContent = 'RM ' + expTotal.toFixed(2);
       document.getElementById('expenseList').innerHTML = state.expenses.map(x => `
@@ -1363,7 +591,6 @@ Processed and analyzed in code
           </div>
         </div>
       `).join('');
-
       document.getElementById('checklistContainer').innerHTML = CHECKLIST.map(c => {
         const checked = !!state.checkedTasks[c.id];
         return `
@@ -1374,11 +601,9 @@ Processed and analyzed in code
         `;
       }).join('');
     }
-
     loadState();
     render();
   </script>
 </body>
 </html>
-index.html
 Displaying index.html.
